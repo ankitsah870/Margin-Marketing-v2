@@ -35,10 +35,23 @@ export const shots = {
 } as const;
 
 /** Page band with generous vertical rhythm; reveals on scroll like the main site. */
-export function Band({ children, id, labelledBy, className = "" }: { children: ReactNode; id?: string; labelledBy?: string; className?: string }) {
+export function Band({
+  children,
+  id,
+  labelledBy,
+  className = "",
+  plain = false,
+}: {
+  children: ReactNode;
+  id?: string;
+  labelledBy?: string;
+  className?: string;
+  /** Skip the section-wide reveal. For tall sections whose parts each wrap themselves in <Reveal>, so a list animates when it is reached, not when the heading is. */
+  plain?: boolean;
+}) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={`mx-auto max-w-[90rem] scroll-mt-6 px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-32 ${className}`}>
-      <Reveal>{children}</Reveal>
+      {plain ? children : <Reveal>{children}</Reveal>}
     </section>
   );
 }

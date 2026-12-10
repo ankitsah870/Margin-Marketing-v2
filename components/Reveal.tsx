@@ -7,7 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * Content is only hidden after JS runs and only if it starts below the fold, so it
  * never disappears without JavaScript and never flashes what's already on screen.
  */
-export function Reveal({ children }: { children: ReactNode }) {
+export function Reveal({ children, inset = "6%" }: { children: ReactNode; inset?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,11 +22,12 @@ export function Reveal({ children }: { children: ReactNode }) {
         el.classList.add("reveal-in");
         io.disconnect();
       },
-      { rootMargin: "0px 0px -6% 0px" },
+      // inset: how far up from the bottom edge the content must rise before it reveals (a list lower in a tall section waits for more).
+      { rootMargin: `0px 0px -${inset} 0px` },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [inset]);
 
   return <div ref={ref}>{children}</div>;
 }
