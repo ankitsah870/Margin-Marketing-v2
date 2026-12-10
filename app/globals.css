@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* Margin tokens.
+   Neutrals carry the layout (grey page, white sheet, soft grey cards).
+   Colour only means something: pin = shared feedback, note = internal, done = resolved. */
+@theme {
+  --color-page: #ebebee;
+  --color-surface: #ffffff;
+  --color-card: #f5f5f7;
+  --color-card-deep: #eeeef1;
+  --color-paper: #f5f5f7;
+  --color-ink: #15161a;
+  --color-ink-soft: #52555f;
+  --color-ink-faint: #676a74;
+  --color-mute: #8c8f98;
+  --color-line: #e4e4e9;
+  --color-line-soft: #ededf1;
+
+  --color-pin: #3b3fe4;
+  --color-pin-deep: #2a2db8;
+  --color-pin-soft: #e7e8fc;
+  --color-note: #f5c542;
+  --color-note-soft: #fdf4d6;
+  --color-done: #167a53;
+  --color-done-soft: #ddf1e8;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  /* v2 colours */
+  --color-navy: #080d35;
+  --color-electric: #2457f5;
+  --color-blue-soft: #edf3ff;
+  --color-rule: #e8e8e8;
+
+  /* v2 display face (Instrument Serif, loaded in app/v2/layout.tsx). */
+  --font-display: var(--font-serif), "Times New Roman", serif;
+
+  --animate-pin-drop: pin-drop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+  --animate-note-in: note-in 380ms ease-out backwards;
+
+  @keyframes pin-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes note-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  background: var(--color-page);
+  scroll-padding-top: 2rem;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-page);
+}
+
+::selection {
+  background: var(--color-pin-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pin);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Typography defaults live in the base layer so utility classes can still override them. */
+@layer base {
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Card and step titles: tight, like the headings above them, not body-loose. */
+  h3 {
+    line-height: 1.25;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx). In the components layer so utilities still win.
+   A section rises in; children of a .stagger container follow one after another. */
+@layer components {
+  /* The section itself only fades; its headline words and cards carry the movement. */
+  .reveal-armed {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .reveal-armed.reveal-in {
+    opacity: 1;
+  }
+  .reveal-armed .stagger > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-in .stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-in .stagger > :nth-child(2) { transition-delay: 70ms; }
+  .reveal-in .stagger > :nth-child(3) { transition-delay: 140ms; }
+  .reveal-in .stagger > :nth-child(4) { transition-delay: 210ms; }
+  .reveal-in .stagger > :nth-child(5) { transition-delay: 280ms; }
+  .reveal-in .stagger > :nth-child(n + 6) { transition-delay: 350ms; }
+
+  /* Headlines: each word slides up from behind a mask, one after another (Heading in ui.tsx). */
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* room for descenders (g, y, p) inside the mask */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .word > span {
+    display: inline-block;
+  }
+  .reveal-armed .word > span {
+    transform: translateY(110%);
+    transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.15, 1);
+    transition-delay: calc(var(--i, 0) * 30ms);
+  }
+  .reveal-in .word > span {
+    transform: none;
+  }
+  /* Hero load sequence: eyebrow, headline words, then the rest (.hero-rise with --d delays in Hero.tsx). */
+  .hero-words .word > span {
+    animation: word-up 0.8s cubic-bezier(0.2, 0.75, 0.15, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 50ms + 120ms);
+  }
+  .hero-rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.75, 0.15, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Scroll-scrubbed statement (ScrubText.tsx): words fill in as --p goes 0 to 1. */
+  .scrub-word {
+    opacity: clamp(0.25, calc(var(--p, 1) * (var(--n) + 8) - var(--i)), 1);
+    transition: opacity 0.25s linear;
+  }
+
+  /* Photos open from a smaller frame while zooming out. */
+  .reveal-armed .clip-reveal {
+    clip-path: inset(4% 3% round 24px);
+    transition: clip-path 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) 0.1s;
+  }
+  .reveal-armed .clip-reveal img {
+    transform: scale(1.06);
+    transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.15, 1);
+  }
+  .reveal-in .clip-reveal {
+    clip-path: inset(0 round 24px);
+  }
+  .reveal-in .clip-reveal img {
+    transform: none;
+  }
+
+  /* Opposing slide-ins (the Friday story's two cards). */
+  .reveal-armed .slide-l,
+  .reveal-armed .slide-r {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease 0.15s,
+      transform 0.8s cubic-bezier(0.2, 0.75, 0.15, 1) 0.15s;
+  }
+  .reveal-armed .slide-l { transform: translateX(-32px); }
+  .reveal-armed .slide-r { transform: translateX(32px); }
+  .reveal-in .slide-l,
+  .reveal-in .slide-r {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* A card that grows into place (the dark extension card). */
+  .reveal-armed .grow-in {
+    transform: scale(0.97);
+    opacity: 0;
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) 0.1s,
+      opacity 0.6s ease 0.1s;
+  }
+  .reveal-in .grow-in {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* v2 hero image settles into place on load. */
+.hero-settle {
+  animation: settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Slide-ins start off to the side; clip so they never cause sideways scrolling. */
+main {
+  overflow-x: clip;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Better together switch (Collaboration.tsx): the next option fills from the left, leading edge kept round. */
+@keyframes fill-reveal {
+  from { clip-path: inset(0 100% 0 0 round 9999px); }
+  to { clip-path: inset(0 0 0 0 round 9999px); }
+}
