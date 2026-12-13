@@ -15,7 +15,7 @@ export const jsonLd = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, Chrome",
       description:
-        "Visual feedback and review workspace for websites, web apps, dashboards, mobile apps, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
+        "Visual feedback and review workspace for website and app screenshots, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
       publisher: { "@id": `${base}/#org` },
     },
   ],

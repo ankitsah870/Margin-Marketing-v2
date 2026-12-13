@@ -8,7 +8,7 @@ export type WorkflowStep = {
 export const workflow: WorkflowStep[] = [
   {
     title: "Create a project",
-    body: "Add a website, web app or dashboard, mobile app screens, images or PDFs.",
+    body: "Add a website, web app or dashboard, app screenshots, images or PDFs.",
     state: "project",
   },
   {

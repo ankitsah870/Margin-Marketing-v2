@@ -5,9 +5,9 @@ import { reviewTypes } from "@/content/reviewTypes";
 import { workflow } from "@/content/workflow";
 
 export const metadata: Metadata = {
-  title: "Product: review websites, web apps, mobile apps, images and PDFs",
+  title: "Product: review website and app screenshots, images and PDFs",
   description:
-    "How Margin works: pin comments to live websites, web app screens, mobile screens, images and PDF pages, reply in threads, keep internal notes private and track each change to done.",
+    "How Margin works: pin comments to website and app screenshots, images and PDF pages, reply in threads, keep internal notes private and track each change to done.",
 };
 
 export default function V2Product() {
@@ -17,7 +17,7 @@ export default function V2Product() {
         <Label>Product</Label>
         <Display as="h1" id="product-title" lead="One workspace" rest="for every review." className="hero-words mt-6 max-w-[11ch]" />
         <p className="hero-rise mt-8 max-w-lg text-[1.125rem] text-ink-soft [--d:500ms]">
-          Websites, web apps, mobile screens, images and PDFs are all reviewed the same way: pin the spot, talk it
+          Website and app screenshots, images and PDFs are all reviewed the same way: pin the spot, talk it
           through, close it.
         </p>
       </Band>

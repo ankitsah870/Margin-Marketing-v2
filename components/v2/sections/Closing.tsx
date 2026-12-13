@@ -51,8 +51,8 @@ export function WhoItsFor() {
 const principles = [
   { title: "Internal notes stay internal", body: "Notes marked internal are visible to your team only, kept apart from client-visible comments." },
   { title: "Clients see what you share", body: "Your client sees the comments shared with them and can reply in those threads." },
-  { title: "You start every website review", body: "On a live site, a review begins when you choose Start review in the extension. You can pause, resume or end it." },
-  { title: "You know which account is connected", body: "The Chrome extension shows which Margin account it’s connected to." },
+  { title: "You start every website review", body: "Coming with the Chrome extension: a live review begins when you choose Start review, and you can pause, resume or end it." },
+  { title: "You know which account is connected", body: "Coming with the Chrome extension: it shows which Margin account it’s connected to." },
 ];
 
 /** Heading on the left, numbered principles on the right: a list, not a box. */
@@ -93,7 +93,7 @@ export function Trust() {
 
 const startSteps = [
   { title: "Create a project", body: "Add the website, web app, app screens, images or PDFs you want reviewed." },
-  { title: "Connect Margin", body: "When you review websites, install the Chrome extension and connect it to your Margin account." },
+  { title: "Connect Margin", body: "Screenshots, images and PDFs need no install. Live website review is coming with the Chrome extension." },
   { title: "Share and review", body: "Invite your client or team, collect feedback and move comments towards resolution." },
 ];
 
@@ -132,26 +132,26 @@ export function GetStarted() {
 export const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
     q: "What is Margin?",
-    a: "Margin is a visual feedback platform. Your team and your clients pin comments to the exact spot on a website, web app, mobile app screen, image or PDF, discuss them in threads and track each one until it’s done.",
+    a: "Margin is a visual feedback platform. Your team and your clients pin comments to the exact spot on a website screenshot, app screenshot, image or PDF, discuss them in threads and track each one until it’s done.",
   },
   {
     q: "What can I review with Margin?",
-    a: "Five kinds of work: live websites, web apps and dashboards, mobile app screens, images and PDFs. They all use the same pins, threads and statuses.",
+    a: "Screenshots of websites and apps, images and PDFs today. Live website review is coming with the Chrome extension. They all use the same pins, threads and statuses.",
     link: { href: "/product", label: "See every review type" },
   },
   {
     q: "How does website feedback work?",
-    a: "Open the site, click the Margin icon in Chrome and choose Start review. Click any element on the page to leave a numbered comment on it. Comments appear in your Margin workspace, where your team replies and tracks them.",
+    a: "Today you upload screenshots of your pages and pin comments to them. Live review is coming with the Chrome extension: you will open the site, click the Margin icon and choose Start review.",
     link: { href: "/product#websites", label: "Website reviews" },
   },
   {
     q: "Can I review web applications and dashboards?",
-    a: "Yes. Web apps and dashboards are reviewed screen by screen, with comments pinned to the exact chart, table, filter or form that needs work.",
+    a: "Yes, as screenshots today: pin comments to the exact chart, table, filter or form that needs work. Live review is coming with the Chrome extension.",
     link: { href: "/product#web-apps", label: "Web app reviews" },
   },
   {
     q: "Can I review mobile applications?",
-    a: "Yes. You review mobile app screens and pin comments to the exact area that needs work. Comments are organised by screen, so every app conversation stays in one place.",
+    a: "Yes, as screenshots. Upload your app screens as images and pin comments to the exact area that needs work.",
     link: { href: "/product#mobile-apps", label: "Mobile app reviews" },
   },
   {
@@ -161,7 +161,7 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
   },
   {
     q: "Do my clients need a Margin account?",
-    a: "You invite your client to the project they’re reviewing. They see the comments shared with them and reply in the same threads.",
+    a: "For images and PDFs, no: you send a guest link and they comment without signing up. Live website review is not available yet.",
   },
   {
     q: "Can clients see internal notes?",
@@ -175,11 +175,11 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
   },
   {
     q: "Why do I need the Chrome extension?",
-    a: "The extension is how you review live websites. It lets you start a review on the page and pin comments to page elements. Images and PDFs are uploaded to Margin instead.",
+    a: "The extension, which is coming, is how you will review live websites. Screenshots, images and PDFs are uploaded to Margin and don’t need it.",
   },
   {
     q: "How do I get started with Margin?",
-    a: "Margin is in early access. Join the Founding 100 and we’ll email you when your invite is ready.",
+    a: "Margin is in early access. Take a founding lifetime seat for $49, or join the free list and we’ll email you when your invite is ready.",
     link: { href: "/early-access", label: "Get early access" },
   },
 ];

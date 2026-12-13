@@ -8,6 +8,7 @@ export const v2Sections = [
   { href: "/#use-cases", label: "Use cases" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/review", label: "Get a review" },
 ];
 
 const cta =

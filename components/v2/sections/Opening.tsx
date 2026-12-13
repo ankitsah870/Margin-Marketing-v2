@@ -102,7 +102,7 @@ export function Hero() {
           <div className="hero-rise mt-10 grid gap-8 [--d:700ms] lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-xl">
               <p className="text-[1.0625rem] text-white/90">
-                Review websites, web apps, mobile apps, images and PDFs. Pin
+                Review website and app screenshots, images and PDFs. Pin
                 feedback to the exact spot, talk it through and keep every
                 decision connected to the work.
               </p>
@@ -176,17 +176,17 @@ const types: { slug: string; name: string; body: string }[] = [
   {
     slug: "websites",
     name: "Websites",
-    body: "Review live websites with the Margin Chrome extension. Pin comments directly to page elements and keep feedback connected to the actual experience.",
+    body: "Upload screenshots of your pages and pin comments to them today. Live website review is coming with the Chrome extension.",
   },
   {
     slug: "web-apps",
     name: "Web apps",
-    body: "Review web apps and dashboards screen by screen. Capture feedback on the interface and keep product discussions organised.",
+    body: "Upload screenshots of your screens and capture feedback on the interface today. Live review is coming with the Chrome extension.",
   },
   {
     slug: "mobile-apps",
     name: "Mobile apps",
-    body: "Collect visual feedback on mobile app screens, point to the exact areas that need work and keep every app conversation in one place.",
+    body: "Upload screenshots of your app screens and pin comments to the exact areas that need work.",
   },
   {
     slug: "images",
@@ -278,7 +278,7 @@ const features = [
   { title: "Review Board", body: "Every comment moves from To do to Done." },
   {
     title: "Chrome extension",
-    body: "Review live websites from your browser.",
+    body: "Coming soon: review live websites from your browser.",
   },
   { title: "Activity history", body: "See what changed, who did it and when." },
 ];

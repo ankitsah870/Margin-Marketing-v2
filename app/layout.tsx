@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Margin",
   },
   description:
-    "Margin is a visual feedback and review workspace for websites, web apps, dashboards, mobile apps, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
+    "Margin is a visual feedback and review workspace for website and app screenshots, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
   // "./" resolves to each page's own path, so every page names itself as canonical.
   alternates: { canonical: "./" },
   openGraph: {

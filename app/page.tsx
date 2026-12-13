@@ -7,7 +7,7 @@ import { jsonLd } from "@/lib/jsonLd";
 
 const title = "Margin — Visual Feedback & Website Review Platform";
 const description =
-  "Review websites, web apps, mobile apps, images and PDFs with Margin. Pin contextual feedback, collaborate with clients and manage every review in one workspace.";
+  "Review website and app screenshots, images and PDFs with Margin. Pin contextual feedback, collaborate with clients and manage every review in one workspace.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
