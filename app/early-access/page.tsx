@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { OfferList } from "@/components/OfferList";
-import { PayLink } from "@/components/PayLink";
+import { BookButton } from "@/components/PayLink";
 import { Abstract, Band, Display, Label } from "@/components/v2/kit";
 import { brand } from "@/content/brand";
 import { offer } from "@/content/offer";
-import { paypalUrl, upiUrl } from "@/content/payment";
+import { bookingUrl } from "@/content/payment";
 
 export const metadata: Metadata = {
-  title: "Founding lifetime: pay $49 once",
-  description: `${brand} founding plan: one payment of $49, no monthly fee, 50 seats. Image and PDF review today, live website review coming with the Chrome extension. Or join the free early access list.`,
+  title: "Founding lifetime: pay once",
+  description: `${brand} founding seat: one payment of ₹3,999 ($49), 50 seats. Images and PDFs today, live website review when the Chrome extension launches. Or join the free early access list.`,
 };
 
 export default function V2EarlyAccess() {
@@ -26,13 +26,12 @@ export default function V2EarlyAccess() {
         {/* The offer sits on the soft blue artwork: paying first, the free list as the fallback under it. */}
         <Abstract art="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="hero-rise flex items-center p-4 [--d:300ms] sm:p-6 lg:min-h-[36rem] lg:self-start">
           <div className="relative w-full rounded-3xl bg-white/90 p-6 backdrop-blur sm:p-8">
-            <h2 className="text-[1.75rem] font-medium leading-tight tracking-[-0.03em] text-ink">$49, once</h2>
-            <p className="mt-1 text-sm text-ink-soft">₹{offer.inr.toLocaleString("en-IN")} in India</p>
-            <p className="mt-2 text-sm text-ink-soft">{offer.spots} seats. Put your email address in the payment note.</p>
+            <h2 className="text-[1.75rem] font-medium leading-tight tracking-[-0.03em] text-ink">₹{offer.inr.toLocaleString("en-IN")}, once</h2>
+            <p className="mt-1 text-sm text-ink-soft">${offer.price}</p>
+            <p className="mt-2 text-sm text-ink-soft">{offer.spots} seats. Book by email and we reply with the UPI details.</p>
             <div className="mt-6">
               <div className="grid gap-2">
-                <PayLink href={paypalUrl(offer.price)} label={`${offer.cta} with PayPal`} primary />
-                <PayLink href={upiUrl(offer.inr, `${brand} ${offer.name}`)} label={`${offer.cta} with UPI`} />
+                <BookButton href={bookingUrl("Claim a lifetime seat", ["Name", "Website address"])} label={offer.cta} />
                 <p className="text-center text-sm text-ink-soft">{offer.refund}</p>
               </div>
             </div>

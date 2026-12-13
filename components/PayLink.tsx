@@ -1,15 +1,15 @@
-/** A plain link to PayPal or UPI. Without a payment detail yet, it shows as not ready instead of linking anywhere. */
-export function PayLink({ href, label, primary = false }: { href: string | null; label: string; primary?: boolean }) {
-  const cls = `inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-2 text-center text-[0.9375rem] font-medium ${primary ? "bg-ink text-white" : "border border-ink/15 text-ink"}`;
+/** A booking button: opens an email. Without a booking address yet it says so instead of linking anywhere. */
+export function BookButton({ href, label, dark = false }: { href: string | null; label: string; dark?: boolean }) {
+  const base = "inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-2 text-center text-[0.9375rem] font-medium";
   if (!href) {
     return (
-      <span className={`${cls} cursor-not-allowed opacity-50`} aria-disabled="true">
-        {label} (link coming soon)
+      <span aria-disabled="true" className={`${base} cursor-not-allowed border border-dashed ${dark ? "border-white/35 text-white/70" : "border-ink/25 text-ink-soft"}`}>
+        Payment opens soon
       </span>
     );
   }
   return (
-    <a href={href} className={`${cls} transition-transform active:scale-[0.97]`}>
+    <a href={href} className={`${base} transition-transform active:scale-[0.97] ${dark ? "bg-white text-ink" : "bg-ink text-white"}`}>
       {label}
     </a>
   );

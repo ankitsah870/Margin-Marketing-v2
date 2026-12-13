@@ -1,34 +1,34 @@
 import { brand } from "./brand";
 
 /**
- * The founding lifetime offer (Ankit's plan, 2026-12-13). Every line here is a commitment to buyers.
+ * The founding lifetime offer (approved by Ankit, 2026-12-14). Every line here is a commitment to buyers.
  * Change it here and every page updates.
  */
 export const offer = {
   name: "Founding lifetime",
-  cta: "Get lifetime access",
+  cta: "Claim lifetime seat",
   price: 49,
-  spots: 50,
   inr: 3999,
-  who: `Founding plan for as long as ${brand} runs, one payment, no monthly fee. 50 seats.`,
+  spots: 50,
+  who: "Pay once in rupees, not every month in dollars. 50 seats.",
   includes: [
     {
       key: "lifetime",
-      title: "Pay once",
-      body: "$49 or ₹3,999, one time. No monthly fee.",
+      title: `${brand} for as long as it runs`,
+      body: "Projects, guest links, pins on images and PDFs, and the Review Board.",
     },
     {
       key: "today",
-      title: "Image and PDF review today",
-      body: "Live website review is coming with the Chrome extension. It isn’t available today.",
+      title: "Live website review, when it launches",
+      body: "Free for founding seats once the Chrome extension is out. It isn’t available today.",
     },
     {
       key: "setup",
-      title: "First-review setup call",
+      title: "Setup call",
       body: "20 minutes to set up your first project and invite your client together.",
     },
   ],
-  refund: "7-day full refund, no questions.",
+  refund: "7-day full refund.",
   riskReversal: "Not ready to pay? Join the free early access list instead.",
-  shortTerms: "Founding lifetime: pay $49 once. 50 seats.",
+  shortTerms: "Founding lifetime: pay once. 50 seats.",
 } as const;

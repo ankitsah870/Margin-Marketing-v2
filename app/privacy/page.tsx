@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         your invite and important updates about Margin.
       </p>
       <h2>Payments</h2>
-      <p>Payments are made through PayPal or UPI, not on this site. We see the name, email or UPI ID and the note sent with your payment.</p>
+      <p>Booking is by email, and payment is made by UPI or bank transfer, not on this site. We see the email you send and the name and note on your payment.</p>
       <h2>Removing your email</h2>
       <p>You can ask us to delete your email from our list at any time.</p>
     </LegalPage>

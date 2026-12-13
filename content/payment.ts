@@ -1,13 +1,11 @@
 /**
- * Where buyers pay. Left empty on purpose: an invented handle could belong to someone else.
- * paypal: the PayPal.me name (paypal.me/<name>). upi: the UPI ID (name@bank). upiName: the payee name UPI apps show.
+ * Booking is by email: the reply carries the UPI details, so no UPI ID (it contains a phone number) is ever on the site.
+ * The sales address, kept only here so it can be swapped. Set it to "" and the buttons read "Payment opens soon".
  */
-export const payment = { paypal: "", upi: "", upiName: "" };
+export const bookingEmail: string = "ankitsah.design@outlook.com";
 
-export const paypalUrl = (usd: number) => (payment.paypal ? `https://paypal.me/${payment.paypal}/${usd}USD` : null);
-
-/** Opens a UPI app on phones. `note` shows on the payment. */
-export const upiUrl = (inr: number, note: string) =>
-  payment.upi
-    ? `upi://pay?pa=${encodeURIComponent(payment.upi)}&pn=${encodeURIComponent(payment.upiName)}&am=${inr}&cu=INR&tn=${encodeURIComponent(note)}`
-    : null;
+export function bookingUrl(subject: string, lines: string[]) {
+  if (!bookingEmail) return null;
+  const body = lines.map((l) => `${l}: `).join("\n");
+  return `mailto:${bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
