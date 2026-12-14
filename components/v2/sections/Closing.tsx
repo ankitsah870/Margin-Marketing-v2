@@ -179,8 +179,8 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
   },
   {
     q: "How do I get started with Margin?",
-    a: "Margin is in early access. Take a founding lifetime seat for $49, or join the free list and we’ll email you when your invite is ready.",
-    link: { href: "/early-access", label: "Get early access" },
+    a: "Margin is in early access. Email us to start free with one project, or take a founding lifetime seat for ₹3,999 ($49).",
+    link: { href: "/pricing", label: "See pricing" },
   },
 ];
 
