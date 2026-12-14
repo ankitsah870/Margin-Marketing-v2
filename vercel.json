@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/(.*)", "destination": "https://margin-review.netlify.app/$1", "statusCode": 301 }]
+}
