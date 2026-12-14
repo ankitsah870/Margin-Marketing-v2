@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 
-export const metadata: Metadata = { title: "Terms", robots: { index: false } };
+export const metadata: Metadata = { ...pageMeta(
+  "/terms",
+  "Terms",
+  "Terms of service for Margin.",
+), robots: { index: false } };
 
 export default function TermsPage() {
   return (

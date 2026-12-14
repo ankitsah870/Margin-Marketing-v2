@@ -5,13 +5,13 @@ import { ArrowUpRightIcon } from "../../icons";
 import { PinMark } from "../../pins/Pin";
 import { Reveal } from "../../Reveal";
 import { ScrubText } from "../../ScrubText";
-import { ActionLink, maskWords } from "../../ui";
+import { CtaPair } from "../../CtaPair";
+import { maskWords } from "../../ui";
 import {
   Abstract,
   Band,
   Display,
   Label,
-  SecondaryLink,
   art,
   type,
 } from "../kit";
@@ -107,18 +107,11 @@ export function Hero() {
                 decision connected to the work.
               </p>
               <p className="mt-4 text-sm text-white/65">
-                Your client clicks the spot they mean. You see what to change,
+                Pay for your projects, not your clients. Your client clicks the spot they mean. You see what to change,
                 talk it through and close it when it’s done.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <ActionLink href="/early-access" tone="light">
-                Get early access
-              </ActionLink>
-              <SecondaryLink href="/product" tone="dark">
-                See the product
-              </SecondaryLink>
-            </div>
+            <CtaPair tone="dark" />
           </div>
         </div>
       </div>
@@ -176,12 +169,12 @@ const types: { slug: string; name: string; body: string }[] = [
   {
     slug: "websites",
     name: "Websites",
-    body: "Upload screenshots of your pages and pin comments to them today. Live website review is coming with the Chrome extension.",
+    body: "Upload screenshots of your pages and pin comments to them today. Comments on live websites are arriving soon.",
   },
   {
     slug: "web-apps",
     name: "Web apps",
-    body: "Upload screenshots of your screens and capture feedback on the interface today. Live review is coming with the Chrome extension.",
+    body: "Upload screenshots of your screens and capture feedback on the interface today. Comments on the live app are arriving soon.",
   },
   {
     slug: "mobile-apps",
@@ -278,7 +271,7 @@ const features = [
   { title: "Review Board", body: "Every comment moves from To do to Done." },
   {
     title: "Chrome extension",
-    body: "Coming soon: review live websites from your browser.",
+    body: "Arriving soon: comment on live websites from your browser.",
   },
   { title: "Activity history", body: "See what changed, who did it and when." },
 ];
@@ -292,14 +285,11 @@ export function Features() {
         <Display
           id="features-title"
           lead="Everything a review needs."
-          rest="Nothing it doesn’t."
+          rest="All in one place."
           stack
           className="mt-6"
         />
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <ActionLink href="/early-access">Get early access</ActionLink>
-          <SecondaryLink href="/product">See the product</SecondaryLink>
-        </div>
+        <CtaPair className="mt-8" />
       </Reveal>
       <Reveal inset="18%">
         <FeatureSteps features={features} />

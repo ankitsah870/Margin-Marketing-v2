@@ -16,14 +16,14 @@ export const reviewTypes: ReviewType[] = [
     slug: "websites",
     tab: "Websites",
     title: "Website reviews",
-    lede: "Today: upload screenshots of your pages and pin comments to them. Coming with the Chrome extension: pin comments on the live site itself.",
+    lede: "Today: upload screenshots of your pages and pin comments to them. Arriving soon with the Chrome extension: pin comments on the live site itself.",
     stageCaption:
-      "Coming with the extension: pins attach to page elements on the live site, so a comment about the pricing card stays on the pricing card.",
+      "Arriving soon with the extension: pins attach to page elements on the live site, so a comment about the pricing card stays on the pricing card.",
     linkLabel: "More on website reviews",
     points: [
       {
         title: "Comment on the real page",
-        body: "With the extension, coming soon: open the site, start a review from the extension and click the element you want to talk about. A numbered pin marks the spot.",
+        body: "With the extension, arriving soon: open the site, start a review from the extension and click the element you want to talk about. A numbered pin marks the spot.",
       },
       {
         title: "Threads, not message chains",
@@ -31,16 +31,16 @@ export const reviewTypes: ReviewType[] = [
       },
       {
         title: "Pick up where you left off",
-        body: "With the extension, coming soon: start, resume or end a review from its popup. Your pins are waiting when you come back.",
+        body: "With the extension, arriving soon: start, resume or end a review from its popup. Your pins are waiting when you come back.",
       },
     ],
-    railNote: "Coming soon: live website reviews through the Chrome extension.",
+    railNote: "Arriving soon: live website comments through the Chrome extension.",
   },
   {
     slug: "web-apps",
     tab: "Web apps",
     title: "Web app & dashboard reviews",
-    lede: "Today: review screenshots of your web app screen by screen. Live review is coming with the Chrome extension. Pin comments to the exact chart, table, filter or form that needs work.",
+    lede: "Today: review screenshots of your web app screen by screen. Comments on the live app are arriving soon. Pin comments to the exact chart, table, filter or form that needs work.",
     stageCaption:
       "A comment about the revenue chart stays on the revenue chart, even on a dashboard with dozens of panels.",
     linkLabel: "More on web app reviews",

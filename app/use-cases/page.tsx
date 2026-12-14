@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { PhotoCard } from "@/components/ui";
 import { Closing } from "@/components/v2/Closing";
 import { Band, Display, Label, shots, type } from "@/components/v2/kit";
 import { audiences } from "@/content/audiences";
 
-export const metadata: Metadata = {
-  title: "Use cases: agencies, freelancers, design teams and product teams",
-  description:
-    "How agencies, freelancers, design teams and product teams use Margin to collect client and stakeholder feedback on websites, apps, images and PDFs.",
-};
+export const metadata: Metadata = pageMeta(
+  "/use-cases",
+  "Client feedback for agencies and freelancers",
+  "How agencies, freelancers, design and product teams collect client feedback on design: one link, pinned comments and a board for every fix.",
+);
 
 export default function V2UseCases() {
   return (

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { AudienceSlug } from "@/content/audiences";
 import { ArrowUpRightIcon, ChevronDownIcon, LockIcon } from "../../icons";
-import { ActionLink, PhotoCard } from "../../ui";
+import { CtaPair } from "../../CtaPair";
+import { PhotoCard } from "../../ui";
+import { offer } from "@/content/offer";
 import { Abstract, Band, Display, Label, SecondaryLink, shots, type } from "../kit";
 
 /* ---------- 09 Who it’s for ---------- */
@@ -51,8 +53,8 @@ export function WhoItsFor() {
 const principles = [
   { title: "Internal notes stay internal", body: "Notes marked internal are visible to your team only, kept apart from client-visible comments." },
   { title: "Clients see what you share", body: "Your client sees the comments shared with them and can reply in those threads." },
-  { title: "You start every website review", body: "Coming with the Chrome extension: a live review begins when you choose Start review, and you can pause, resume or end it." },
-  { title: "You know which account is connected", body: "Coming with the Chrome extension: it shows which Margin account it’s connected to." },
+  { title: "You start every website review", body: "Arriving soon with the Chrome extension: a live review begins when you choose Start review, and you can pause, resume or end it." },
+  { title: "You know which account is connected", body: "Arriving soon with the Chrome extension: it shows which Margin account it’s connected to." },
 ];
 
 /** Heading on the left, numbered principles on the right: a list, not a box. */
@@ -93,7 +95,7 @@ export function Trust() {
 
 const startSteps = [
   { title: "Create a project", body: "Add the website, web app, app screens, images or PDFs you want reviewed." },
-  { title: "Connect Margin", body: "Screenshots, images and PDFs need no install. Live website review is coming with the Chrome extension." },
+  { title: "Connect Margin", body: "Screenshots, images and PDFs work in your browser with nothing to install. Comments on live websites are arriving soon." },
   { title: "Share and review", body: "Invite your client or team, collect feedback and move comments towards resolution." },
 ];
 
@@ -107,7 +109,7 @@ export function GetStarted() {
           <Label tone="dark">Get started</Label>
           <Display id="start-title" tone="dark" lead="Your next review" rest="starts with a project." className="mt-6 max-w-[14ch]" />
           <div className="mt-10">
-            <ActionLink href="/early-access" tone="light">Get early access</ActionLink>
+            <CtaPair tone="dark" />
           </div>
         </div>
         <ol className="stagger relative divide-y divide-rule rounded-3xl bg-white/90 px-6 backdrop-blur sm:px-8">
@@ -136,17 +138,17 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
   },
   {
     q: "What can I review with Margin?",
-    a: "Screenshots of websites and apps, images and PDFs today. Live website review is coming with the Chrome extension. They all use the same pins, threads and statuses.",
+    a: "Screenshots of websites and apps, images and PDFs work today, with the same pins, threads and statuses. Comments on live websites are arriving soon with our Chrome extension.",
     link: { href: "/product", label: "See every review type" },
   },
   {
     q: "How does website feedback work?",
-    a: "Today you upload screenshots of your pages and pin comments to them. Live review is coming with the Chrome extension: you will open the site, click the Margin icon and choose Start review.",
+    a: "Upload screenshots of your pages and pin comments to them today. With our Chrome extension, arriving soon, you’ll open the live site, click the Margin icon and choose Start review.",
     link: { href: "/product#websites", label: "Website reviews" },
   },
   {
     q: "Can I review web applications and dashboards?",
-    a: "Yes, as screenshots today: pin comments to the exact chart, table, filter or form that needs work. Live review is coming with the Chrome extension.",
+    a: "Yes. Upload screenshots and pin comments to the exact chart, table, filter or form that needs work. Comments on the live app are arriving soon.",
     link: { href: "/product#web-apps", label: "Web app reviews" },
   },
   {
@@ -161,11 +163,11 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
   },
   {
     q: "Do my clients need a Margin account?",
-    a: "For images and PDFs, no: you send a guest link and they comment without signing up. Live website review is not available yet.",
+    a: "Your clients comment without signing up: send them a guest link for images and PDFs.",
   },
   {
     q: "Can clients see internal notes?",
-    a: "No. Internal notes are visible to your team only. Clients see the comments you share with them.",
+    a: "Internal notes are for your team only. Clients see the comments you share with them.",
     link: { href: "/#collaboration", label: "Team and client views" },
   },
   {
@@ -174,12 +176,12 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
     link: { href: "/#review-board", label: "See the Review Board" },
   },
   {
-    q: "Why do I need the Chrome extension?",
-    a: "The extension, which is coming, is how you will review live websites. Screenshots, images and PDFs are uploaded to Margin and don’t need it.",
+    q: "What will the Chrome extension do?",
+    a: "It’s arriving soon and lets you pin comments on live websites, included for founders. Screenshots, images and PDFs already work without it.",
   },
   {
     q: "How do I get started with Margin?",
-    a: "Margin is in early access. Email us to start free with one project, or take a founding lifetime seat for ₹3,999 ($49).",
+    a: `Start free with one project and unlimited client guests, no card needed. Or take a founding lifetime seat for ₹${offer.inr.toLocaleString("en-IN")} ($${offer.price}).`,
     link: { href: "/pricing", label: "See pricing" },
   },
 ];

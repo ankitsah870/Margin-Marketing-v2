@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { CheckIcon } from "@/components/icons";
+import { ArrowUpRightIcon, CheckIcon } from "@/components/icons";
+import { CtaPair } from "@/components/CtaPair";
+import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { BookButton } from "@/components/PayLink";
 import { Reveal } from "@/components/Reveal";
-import { ActionLink } from "@/components/ui";
 import { Abstract, Band, Display, Label, SecondaryLink, type } from "@/components/v2/kit";
 import { Head, Icon, Preview } from "@/components/v2/pageParts";
 import { brand } from "@/content/brand";
 import { offer } from "@/content/offer";
-import { bookingUrl } from "@/content/payment";
+import { claimStudioUrl as claimStudio, claimUrl as claim, startFreeUrl as startFree } from "@/content/payment";
+import { jsonLd } from "@/lib/jsonLd";
+import { pageMeta, siteUrl } from "@/lib/site";
 import { photos } from "@/content/photos";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description: `Pay for your projects, not your clients. Start ${brand} free, or take a founding lifetime seat for ₹3,999 ($49).`,
-};
-
-const claim = bookingUrl("Claim a lifetime seat", ["Name", "Website or portfolio"]);
-const startFree = bookingUrl("Start free", ["Name", "What you want to review"]);
+export const metadata: Metadata = pageMeta(
+  "/pricing",
+  "Pricing: free, or pay once for lifetime",
+  `Pay for your projects, not your clients. Free for 1 project. Lifetime deal: ₹${offer.inr.toLocaleString("en-IN")} ($${offer.price}) once, ${offer.spots} seats, 7-day refund.`,
+);
 
 // Solo and Studio are not sold yet: they show a price and a list to join. Yearly is ten months' price.
 const plans = [
@@ -35,21 +35,28 @@ const plans = [
     name: "Solo",
     badge: "Pricing at launch",
     text: "Fewer revision rounds for freelancers and founders.",
-    inr: 499,
-    usd: 9,
+    inr: offer.solo.inr,
+    usd: offer.solo.usd,
     cta: "Join the list",
     gets: ["Unlimited active projects, just you", "Unlimited client guests", "Everything in Free", "Internal notes your client can’t see", "Activity history"],
-    soon: ["Live website review"],
+    soon: ["Comment on live websites"],
   },
   {
     name: "Studio",
     badge: "Pricing at launch",
-    text: "Your whole team in the same projects, about ₹300 per person.",
-    inr: 1499,
-    usd: 29,
+    text: "Your whole team in the same projects, for one flat price.",
+    inr: offer.studio.inr,
+    usd: offer.studio.usd,
     cta: "Join the list",
-    gets: ["Up to 5 members", "Assign comments to teammates", "A “My work” list for each person", "Everything in Solo"],
-    soon: ["Live website review"],
+    gets: [
+      "Up to 5 members",
+      "Unlimited active projects",
+      "Unlimited client guests",
+      "Assign comments to teammates",
+      "A “My work” list for each person",
+      "Internal notes and activity history",
+    ],
+    soon: ["Comment on live websites"],
   },
 ];
 
@@ -78,7 +85,7 @@ const rows = [
   ["Internal notes", false, true, true, "Works today"],
   ["Assign comments and “My work”", false, false, true, "Works today"],
   ["Activity history", false, true, true, "Works today"],
-  ["Live website review", false, true, true, "Coming soon"],
+  ["Comment on live websites", false, true, true, "Arriving soon"],
 ] as const;
 
 const steps = [
@@ -94,20 +101,18 @@ const chat = [
   { tag: "Team notes sent to the client by mistake", icon: "chat", title: "Internal notes", body: "On Solo and Studio, keep them hidden from the client." },
 ] as const;
 
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
 const faqs = [
-  { q: "How do I pay?", a: "Book by email and we reply with the UPI details. Outside India, ask in your email and we’ll arrange it." },
-  { q: "What does “coming soon” mean?", a: "It isn’t available today. Live website review arrives with the Chrome extension. We don’t give a date." },
-  { q: "Can I get a refund?", a: "Yes. The founding lifetime seat has a 7-day full refund." },
-  { q: "Can I switch plans later?", a: "Solo and Studio aren’t on sale yet. Start free now and pick a plan when they launch." },
-  { q: "Do my clients need an account?", a: "No. A guest link lets them comment on images and PDFs." },
   {
-    q: "Can you review my website for me?",
-    a: (
-      <>
-        That is a separate one-time service. <Link href="/review" className="text-ink underline underline-offset-4">See website reviews</Link>.
-      </>
-    ),
+    q: "Is there a lifetime deal?",
+    a: `Yes. ${offer.name} is ${inr(offer.inr)} ($${offer.price}) once, ${offer.spots} seats, with a ${offer.setup}. Studio forever is ${inr(offer.studioInr)} ($${offer.studioPrice}) once for up to ${offer.studio.members} people, ${offer.studioSpots} seats, with a ${offer.studioSetup}.`,
   },
+  { q: "How do I pay?", a: "Book by email and we reply with the UPI details. Outside India, ask in your email and we’ll arrange it." },
+  { q: "When does live website commenting arrive?", a: "It arrives with our Chrome extension, included for founders at no extra cost. Today you can already collect feedback on screenshots, images and PDFs, and clients comment without signing up." },
+  { q: "Can I get a refund?", a: `Yes. ${offer.name} and Studio forever seats have a 7-day full refund.` },
+  { q: "Can I switch plans later?", a: "Yes. Start free today and move to Solo or Studio when monthly plans open." },
+  { q: "Do my clients need an account?", a: "Your clients comment without one: send them a guest link for images and PDFs." },
 ];
 
 /** A two-way switch made of radios, so the prices change with CSS alone. */
@@ -134,18 +139,54 @@ function Money({ inr, usd }: { inr: number; usd: number }) {
   );
 }
 
+// The FAQ as structured data, built from the same text the page shows.
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  url: `${siteUrl}/pricing`,
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
 export default function PricingPage() {
   const photo = photos.reviewer;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, faqLd]) }} />
       <Band labelledBy="pricing-title" className="!pt-10 sm:!pt-16">
         <div className="flex flex-col items-center text-center">
           <Label>Pricing</Label>
-          <Display as="h1" id="pricing-title" lead="Pay for projects," rest="not for clients." stack className="hero-words mt-6" />
-          <p className="hero-rise mt-8 max-w-lg text-[1.125rem] text-ink-soft [--d:500ms]">Your clients comment free. Start with one project, or take a founding seat for ₹3,999.</p>
-          <div className="hero-rise mt-10 flex flex-wrap items-center justify-center gap-4 [--d:650ms]">
-            <ActionLink href="#plans">See plans</ActionLink>
-            <SecondaryLink href="#includes">What you get</SecondaryLink>
+          <Display as="h1" id="pricing-title" lead="Pay for your projects," rest="not your clients." stack className="hero-words mt-6" />
+          <div className="hero-rise mt-8 flex flex-col items-center [--d:500ms]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-faint">
+              {offer.name} · {offer.spots} seats
+            </p>
+            <p className="mt-3 max-w-xl text-[1.125rem] text-ink">
+              Everything in Solo, for as long as {brand} runs.{" "}
+              <span className="whitespace-nowrap">₹{offer.inr.toLocaleString("en-IN")} / ${offer.price} once.</span>
+            </p>
+            <p className="mt-2 text-sm text-ink-soft">7-day full refund · {offer.setup}</p>
+          </div>
+          <div className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-4 [--d:650ms]">
+            {claim ? (
+              <a href={claim} className="group inline-flex items-center gap-1 rounded-full transition-transform active:scale-[0.97]">
+                <span className="flex h-12 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-white transition-colors group-hover:bg-black">
+                  {offer.cta}
+                </span>
+                <span aria-hidden className="grid size-12 place-items-center rounded-full bg-ink text-white transition-[background-color,transform] group-hover:rotate-45 group-hover:bg-black">
+                  <ArrowUpRightIcon size={16} />
+                </span>
+              </a>
+            ) : (
+              <span aria-disabled="true" className="inline-flex h-12 cursor-not-allowed items-center rounded-full border border-dashed border-ink/25 px-6 text-[0.9375rem] font-medium text-ink-soft">
+                Payment opens soon
+              </span>
+            )}
+            <a
+              href={startFree ?? "#plans"}
+              className="inline-flex h-12 items-center rounded-full border border-ink/15 px-6 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] hover:bg-ink/[0.04] active:scale-[0.97]"
+            >
+              Start free
+            </a>
           </div>
         </div>
         <Preview caption="Example of pinned feedback on an invented site." />
@@ -213,7 +254,7 @@ export default function PricingPage() {
           <div className="flex flex-col items-center text-center">
             <Label>Plans</Label>
             <Display id="plans-title" lead="Plans that fit" rest="your work." className="mt-6" />
-            <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Free and the founding seat are on sale now. Solo and Studio open at launch.</p>
+            <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Free and founding lifetime seats are on sale now. Monthly plans open at launch.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Toggle name="billing" options={[["monthly", "Monthly"], ["yearly", "Yearly, 2 months free"]]} />
               <Toggle name="currency" options={[["inr", "Rupees"], ["usd", "Dollars"]]} />
@@ -221,46 +262,28 @@ export default function PricingPage() {
           </div>
         </Reveal>
         <Reveal inset="12%">
-          <div className="mt-12 flex flex-col gap-6 rounded-2xl bg-blue-soft p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-soft">{offer.name} · {offer.spots} seats</p>
-              <h3 className="mt-3 text-[1.5rem] font-medium leading-tight tracking-[-0.03em] text-ink">
-                Everything in Solo, for as long as {brand} runs, for <Money inr={offer.inr} usd={offer.price} /> once.
-              </h3>
-              <p className="mt-2 text-[0.9375rem] text-ink-soft">{offer.refund} 20-minute setup call.</p>
-            </div>
-            <div className="shrink-0 lg:w-60">
-              <BookButton href={claim} label={offer.cta} />
-            </div>
-          </div>
-        </Reveal>
-        <Reveal inset="12%">
-          <ul className="stagger mt-3 grid gap-3 lg:grid-cols-3">
+          <ul className="stagger mt-12 grid gap-3 lg:grid-cols-3">
             {plans.map((p) => {
               const dark = p.name === "Solo";
               const soft = dark ? "text-white/70" : "text-ink-soft";
               const big = `tnum text-[2.75rem] font-medium leading-none tracking-[-0.04em] ${dark ? "text-white" : "text-ink"}`;
               return (
-                <li key={p.name} className={`flex flex-col rounded-2xl p-6 sm:p-8 ${dark ? "bg-ink" : "bg-[#f2f2f2]"}`}>
+                <li key={p.name} className={`flex flex-col rounded-2xl p-6 sm:p-8 ${dark ? "bg-ink shadow-[0_40px_80px_-32px_rgba(8,13,53,0.55)] lg:-my-4 lg:py-12" : "bg-[#f2f2f2]"}`}>
                   <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
                     <h3 className={`${type.title} ${dark ? "!text-white" : ""}`}>{p.name}</h3>
                     {p.badge && <span className="rounded-full bg-electric px-3 py-1 text-xs font-medium text-white">{p.badge}</span>}
                   </div>
                   <p className={`mt-2 min-h-10 text-sm ${soft}`}>
-                    {p.name === "Studio" ? (
-                      <>Your whole team in the same projects, about <Money inr={300} usd={6} /> per person.</>
-                    ) : (
-                      p.text
-                    )}
+                    {p.text}
                   </p>
                   <div className={`mt-12 border-t pt-6 ${dark ? "border-white/15" : "border-ink/10"}`}>
                     <div className="group-has-[#yearly:checked]/prices:hidden">
                       <p className={big}><Money inr={p.inr} usd={p.usd} /></p>
-                      <p className={`mt-2 text-sm ${soft}`}>{p.badge ? "per month" : "free to start"}</p>
+                      <p className={`mt-2 text-sm ${soft}`}>{p.badge ? "per month, at launch" : "free to start"}</p>
                     </div>
                     <div className="hidden group-has-[#yearly:checked]/prices:block">
                       <p className={big}><Money inr={p.inr * 10} usd={p.usd * 10} /></p>
-                      <p className={`mt-2 text-sm ${soft}`}>{p.badge ? "per year" : "free to start"}</p>
+                      <p className={`mt-2 text-sm ${soft}`}>{p.badge ? "per year, at launch" : "free to start"}</p>
                     </div>
                   </div>
                   <p className={`mt-6 text-xs font-medium uppercase tracking-[0.1em] ${dark ? "text-white/60" : "text-ink-faint"}`}>Works today</p>
@@ -275,10 +298,25 @@ export default function PricingPage() {
                     ))}
                   </ul>
                   {p.soon.length > 0 && (
-                    <p className={`mt-4 text-[0.9375rem] ${soft}`}>Coming soon: {p.soon.join(", ").toLowerCase()}.</p>
+                    <p className={`mt-4 text-[0.9375rem] ${soft}`}>Arriving soon · included for founders: {p.soon.join(", ").toLowerCase()}.</p>
                   )}
                   <div className="mt-auto pt-12">
-                    <BookButton href={p.badge ? "/early-access" : startFree} label={p.cta} dark={dark} />
+                    {p.name === "Solo" && (
+                      <p className={`mb-3 text-center text-xs ${soft}`}>
+                        <a href={claim ?? undefined} className="underline underline-offset-4">
+                          Or get Solo forever: <Money inr={offer.inr} usd={offer.price} /> once
+                        </a>
+                      </p>
+                    )}
+                    {p.name === "Studio" && (
+                      <p className={`mb-3 text-center text-xs ${soft}`}>
+                        <a href={claimStudio ?? undefined} className="underline underline-offset-4">
+                          Or get Studio forever: <Money inr={offer.studioInr} usd={offer.studioPrice} /> once, {offer.studioSpots} seats
+                        </a>
+                        <span className="mt-1 block">7-day full refund · {offer.studioSetup} · live website review included when it launches</span>
+                      </p>
+                    )}
+                    <BookButton href={p.badge ? "#list" : startFree} label={p.cta} dark={dark} />
                   </div>
                 </li>
               );
@@ -290,7 +328,7 @@ export default function PricingPage() {
       <Band labelledBy="compare-title" className="!pt-0" plain>
         <Reveal>
           <Head label="Compare" id="compare-title" lead="Every plan," rest="side by side.">
-            The founding lifetime seat gives you the Solo column.
+            A founding lifetime seat gives you the Solo or the Studio column.
           </Head>
         </Reveal>
         <Reveal inset="12%">
@@ -353,7 +391,7 @@ export default function PricingPage() {
           <Reveal>
             <Label>Why not chat?</Label>
             <Display id="chat-title" lead="Screenshots in chat" rest="get lost." stack className="mt-6" />
-            <p className="mt-6 max-w-sm text-[1.0625rem] text-ink-soft">WhatsApp is fine for talking. It is hard to track what still needs fixing.</p>
+            <p className="mt-6 max-w-sm text-[1.0625rem] text-ink-soft">WhatsApp is great for talking. Margin keeps track of what still needs fixing.</p>
           </Reveal>
           <Reveal inset="12%">
             <ul className="stagger grid gap-4">
@@ -369,6 +407,16 @@ export default function PricingPage() {
               ))}
             </ul>
           </Reveal>
+        </div>
+      </Band>
+
+      <Band id="list" labelledBy="list-title" className="!pt-0">
+        <div className="grid gap-8 rounded-3xl bg-[#f2f2f2] p-6 sm:p-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <Label>Monthly plans</Label>
+            <h2 id="list-title" className={`mt-4 ${type.rowTitle}`}>Get an email when Solo and Studio open.</h2>
+          </div>
+          <WaitlistForm source="v2-early-access" onCard />
         </div>
       </Band>
 
@@ -404,10 +452,8 @@ export default function PricingPage() {
           <div className="relative flex flex-col items-center text-center">
             <Label tone="dark">{offer.name}</Label>
             <Display id="end-title" tone="dark" lead="Pay once," rest="keep it." stack className="mt-6" />
-            <p className="mt-6 max-w-md text-base text-white/80">₹3,999 or $49, {offer.spots} seats, {offer.refund.toLowerCase()}</p>
-            <div className="mt-10 w-64">
-              <BookButton href={claim} label={offer.cta} dark />
-            </div>
+            <p className="mt-6 max-w-md text-base text-white/80">{inr(offer.inr)} or ${offer.price}, {offer.spots} seats, {offer.refund.toLowerCase()}</p>
+            <CtaPair tone="dark" className="mt-10 justify-center" />
           </div>
         </Abstract>
       </Band>

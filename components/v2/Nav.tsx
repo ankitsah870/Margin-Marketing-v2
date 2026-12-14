@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "../brand/Wordmark";
+import { startFreeUrl } from "@/content/payment";
 import { MenuIcon } from "../icons";
 
 /** Sections of the v2 home; plain anchors, so they work without JavaScript and crawlers can follow them. */
@@ -9,7 +10,6 @@ export const v2Sections = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/review", label: "Get a review" },
 ];
 
 const cta =
@@ -41,9 +41,9 @@ export function V2Nav() {
       </nav>
 
       <div className="flex items-center gap-4">
-        <Link href="/early-access" className={cta}>
-          Early access
-        </Link>
+        <a href={startFreeUrl ?? "/pricing"} className={cta}>
+          Start free
+        </a>
         {/* Phones: a native disclosure menu, keyboard accessible with no script. */}
         <details className="group relative md:hidden">
           <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-rule text-ink [&::-webkit-details-marker]:hidden">

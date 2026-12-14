@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Margin: feedback that stays with the work";
+export const alt = "Margin: pay for your projects, not your clients";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
               maxWidth: 760,
             }}
           >
-            Feedback that stays with the work.
+            Pay for projects, not clients.
           </div>
           <Pin n={1} bg="#3b3fe4" fg="#fff" x={500} y={185} />
           <Pin n={2} bg="#f5c542" fg="#1a1d2e" x={790} y={285} />

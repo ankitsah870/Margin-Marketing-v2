@@ -4,7 +4,7 @@ import { PinMark } from "@/components/pins/Pin";
 import { Abstract, Display, Label } from "@/components/v2/kit";
 import { photos } from "@/content/photos";
 
-/* Parts shared by /review and /pricing, so both keep one design. */
+/* Parts shared across /pricing, matching the v2 landing page design. */
 
 // Small line icons, drawn on a 16px grid.
 export const icons = {

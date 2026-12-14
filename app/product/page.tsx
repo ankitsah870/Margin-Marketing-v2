@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { Closing } from "@/components/v2/Closing";
 import { Abstract, Band, Display, Label, type } from "@/components/v2/kit";
 import { reviewTypes } from "@/content/reviewTypes";
 import { workflow } from "@/content/workflow";
 
-export const metadata: Metadata = {
-  title: "Product: review website and app screenshots, images and PDFs",
-  description:
-    "How Margin works: pin comments to website and app screenshots, images and PDF pages, reply in threads, keep internal notes private and track each change to done.",
-};
+export const metadata: Metadata = pageMeta(
+  "/product",
+  "Product: feedback on screenshots, images and PDFs",
+  "Pin client feedback on design screenshots, images and PDF pages, reply in threads, keep team notes private and track every change to done.",
+);
 
 export default function V2Product() {
   return (
