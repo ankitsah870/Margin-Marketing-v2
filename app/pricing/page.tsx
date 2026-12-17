@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/icons";
 import { CtaPair } from "@/components/CtaPair";
-import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { BookButton } from "@/components/PayLink";
 import { Reveal } from "@/components/Reveal";
 import { Abstract, Band, Display, Label, SecondaryLink, type } from "@/components/v2/kit";
@@ -27,8 +27,15 @@ const plans = [
     text: "No more “which button?” on your first client project.",
     inr: 0,
     usd: 0,
-    cta: "Start free",
-    gets: ["1 active project, just you", "Unlimited client guests", "Pins on screenshots, images and PDFs", "Guest links, no sign-up", "Review Board"],
+    cta: "Ask for access",
+    gets: [
+      "1 active project, just you",
+      "Unlimited client guests",
+      "Live website & web app reviews",
+      "Pins on images and PDFs",
+      "Guest links, no sign-up",
+      "Review Board",
+    ],
     soon: [],
   },
   {
@@ -38,8 +45,16 @@ const plans = [
     inr: offer.solo.inr,
     usd: offer.solo.usd,
     cta: "Join the list",
-    gets: ["Unlimited active projects, just you", "Unlimited client guests", "Everything in Free", "Internal notes your client can’t see", "Activity history"],
-    soon: ["Comment on live websites"],
+    gets: [
+      "Unlimited active projects, just you",
+      "Unlimited client guests",
+      "Everything in Free",
+      "Mobile app feedback",
+      "Internal notes your client can’t see",
+      "Activity history",
+      "7-day full refund & setup call (forever)",
+    ],
+    soon: [],
   },
   {
     name: "Studio",
@@ -52,11 +67,12 @@ const plans = [
       "Up to 5 members",
       "Unlimited active projects",
       "Unlimited client guests",
-      "Assign comments to teammates",
-      "A “My work” list for each person",
+      "Live website, app & file reviews",
+      "Assign comments and “My work”",
       "Internal notes and activity history",
+      "7-day full refund & team call (forever)",
     ],
-    soon: ["Comment on live websites"],
+    soon: [],
   },
 ];
 
@@ -72,25 +88,26 @@ const included = [
   { icon: "pin", title: "Pinned comments", body: "Your client marks the exact spot, so nobody has to guess.", place: "lg:col-start-1 lg:row-start-1" },
   { icon: "chat", title: "One thread per pin", body: "Each change is discussed in one place.", place: "lg:col-start-2 lg:row-start-1" },
   { icon: "list", title: "Review Board", body: "To do, In progress, In review, Done. Sign-off is easy to see.", place: "lg:col-start-2 lg:row-start-2" },
-  { icon: "link", title: "Guest links", body: "Clients comment on images and PDFs without an account.", place: "lg:col-start-3 lg:row-start-2" },
+  { icon: "link", title: "Guest links", body: "Clients pin feedback with no account needed across images, PDFs and shared live reviews.", place: "lg:col-start-3 lg:row-start-2" },
 ] as const;
 
 const rows = [
   ["Active projects", "1", "Unlimited", "Unlimited", ""],
   ["Team members", "Just you", "Just you", "Up to 5", ""],
   ["Client guests", "Unlimited", "Unlimited", "Unlimited", "Works today"],
-  ["Screenshot, image and PDF uploads", true, true, true, "Works today"],
+  ["Live websites & web apps", true, true, true, "Works today"],
+  ["Mobile app feedback", true, true, true, "Works today"],
+  ["Image and PDF uploads", true, true, true, "Works today"],
   ["Pinned comments, one thread per pin", true, true, true, "Works today"],
   ["Review Board", true, true, true, "Works today"],
   ["Internal notes", false, true, true, "Works today"],
   ["Assign comments and “My work”", false, false, true, "Works today"],
   ["Activity history", false, true, true, "Works today"],
-  ["Comment on live websites", false, true, true, "Arriving soon"],
 ] as const;
 
 const steps = [
-  { title: "Upload the work", body: "Add screenshots, images or PDFs to a project." },
-  { title: "Send one link", body: "Your client opens it and pins comments on the work. No sign-up." },
+  { title: "Add your work", body: "Create a project for a live website, web app, mobile app, image or PDF." },
+  { title: "Share for review", body: "Invite your client with zero sign-up—we include the full review setup when you onboard." },
   { title: "Move it to Done", body: "Track each comment on the Review Board until it’s signed off." },
 ];
 
@@ -109,10 +126,10 @@ const faqs = [
     a: `Yes. ${offer.name} is ${inr(offer.inr)} ($${offer.price}) once, ${offer.spots} seats, with a ${offer.setup}. Studio forever is ${inr(offer.studioInr)} ($${offer.studioPrice}) once for up to ${offer.studio.members} people, ${offer.studioSpots} seats, with a ${offer.studioSetup}.`,
   },
   { q: "How do I pay?", a: "Book by email and we reply with the UPI details. Outside India, ask in your email and we’ll arrange it." },
-  { q: "When does live website commenting arrive?", a: "It arrives with our Chrome extension, included for founders at no extra cost. Today you can already collect feedback on screenshots, images and PDFs, and clients comment without signing up." },
+  { q: "How are live reviews set up once I write in?", a: "When you ask for access or claim a seat, we send your workspace invite and everything needed to start: a lightweight browser review tool for live websites and web apps (sent directly until our Chrome Web Store listing is live), our Android in-app kit for mobile builds, and instant guest links for images and PDFs." },
   { q: "Can I get a refund?", a: `Yes. ${offer.name} and Studio forever seats have a 7-day full refund.` },
-  { q: "Can I switch plans later?", a: "Yes. Start free today and move to Solo or Studio when monthly plans open." },
-  { q: "Do my clients need an account?", a: "Your clients comment without one: send them a guest link for images and PDFs." },
+  { q: "Can I switch plans later?", a: "Yes. Ask for free access today and move to Solo or Studio when monthly plans open." },
+  { q: "Do my clients need an account?", a: "No. Clients never create an account or pay—they review images and PDFs via a guest link, and live websites using the review setup we include." },
 ];
 
 /** A two-way switch made of radios, so the prices change with CSS alone. */
@@ -157,14 +174,13 @@ export default function PricingPage() {
           <Label>Pricing</Label>
           <Display as="h1" id="pricing-title" lead="Pay for your projects," rest="not your clients." stack className="hero-words mt-6" />
           <div className="hero-rise mt-8 flex flex-col items-center [--d:500ms]">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-faint">
-              {offer.name} · {offer.spots} seats
+            <p className="max-w-xl text-[1.125rem] text-ink">
+              <span className="font-medium">{offer.name}:</span> Everything in Solo, for as long as {brand} runs —{" "}
+              <span className="whitespace-nowrap font-medium">₹{offer.inr.toLocaleString("en-IN")} / ${offer.price} once.</span>
             </p>
-            <p className="mt-3 max-w-xl text-[1.125rem] text-ink">
-              Everything in Solo, for as long as {brand} runs.{" "}
-              <span className="whitespace-nowrap">₹{offer.inr.toLocaleString("en-IN")} / ${offer.price} once.</span>
+            <p className="mt-2 text-sm text-ink-soft">
+              {offer.spots} seats · 7-day full refund · {offer.setup}
             </p>
-            <p className="mt-2 text-sm text-ink-soft">7-day full refund · {offer.setup}</p>
           </div>
           <div className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-4 [--d:650ms]">
             {claim ? (
@@ -185,7 +201,7 @@ export default function PricingPage() {
               href={startFree ?? "#plans"}
               className="inline-flex h-12 items-center rounded-full border border-ink/15 px-6 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] hover:bg-ink/[0.04] active:scale-[0.97]"
             >
-              Start free
+              Ask for access
             </a>
           </div>
         </div>
@@ -201,18 +217,28 @@ export default function PricingPage() {
         <Reveal inset="12%">
           <ul className="stagger mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {audiences.map((c) => (
-              <li key={c.title} tabIndex={0} className="group flex min-h-72 flex-col justify-between gap-8 rounded-3xl bg-white p-6 ring-1 ring-black/5 lg:min-h-80">
+              <li
+                key={c.title}
+                tabIndex={0}
+                className="group flex min-h-72 flex-col justify-between gap-8 rounded-3xl bg-white p-6 ring-1 ring-black/5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] hover:ring-ink/15 focus-visible:-translate-y-1 focus-visible:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] focus-visible:outline-2 focus-visible:outline-electric lg:min-h-80"
+              >
                 <div className="flex items-start justify-between gap-4">
-                  <Image src={c.photo.src} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
-                  <span className="rounded-full border border-rule px-4 py-2 text-xs text-ink-soft">{c.tag}</span>
+                  <Image
+                    src={c.photo.src}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="size-10 rounded-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                  />
+                  <span className="rounded-full border border-rule px-4 py-2 text-xs text-ink-soft transition-colors duration-300 group-hover:border-electric/30 group-hover:bg-blue-soft group-hover:text-ink group-focus-visible:border-electric/30 group-focus-visible:bg-blue-soft group-focus-visible:text-ink">
+                    {c.tag}
+                  </span>
                 </div>
                 <div>
                   <h3 className={type.title}>{c.title}</h3>
-                  <div className="grid transition-[grid-template-rows] duration-500 ease-out lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] lg:group-focus-visible:grid-rows-[1fr]">
-                    <div className="overflow-hidden">
-                      <p className="mt-4 border-t border-rule pt-4 text-[0.9375rem] text-ink-soft">{c.body}</p>
-                    </div>
-                  </div>
+                  <p className="mt-2.5 text-[0.9375rem] text-ink-soft transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink">
+                    {c.body}
+                  </p>
                 </div>
               </li>
             ))}
@@ -298,7 +324,7 @@ export default function PricingPage() {
                     ))}
                   </ul>
                   {p.soon.length > 0 && (
-                    <p className={`mt-4 text-[0.9375rem] ${soft}`}>Arriving soon · included for founders: {p.soon.join(", ").toLowerCase()}.</p>
+                    <p className={`mt-4 text-[0.9375rem] ${soft}`}>Included for founders: {p.soon.join(", ").toLowerCase()}.</p>
                   )}
                   <div className="mt-auto pt-12">
                     {p.name === "Solo" && (
@@ -311,12 +337,20 @@ export default function PricingPage() {
                     {p.name === "Studio" && (
                       <p className={`mb-3 text-center text-xs ${soft}`}>
                         <a href={claimStudio ?? undefined} className="underline underline-offset-4">
-                          Or get Studio forever: <Money inr={offer.studioInr} usd={offer.studioPrice} /> once, {offer.studioSpots} seats
+                          Or get Studio forever: <Money inr={offer.studioInr} usd={offer.studioPrice} /> once · {offer.studioSpots} seats
                         </a>
-                        <span className="mt-1 block">7-day full refund · {offer.studioSetup} · live website review included when it launches</span>
                       </p>
                     )}
-                    <BookButton href={p.badge ? "#list" : startFree} label={p.cta} dark={dark} />
+                    {p.badge ? (
+                      <Link
+                        href={`/subscribe?plan=${p.name.toLowerCase()}`}
+                        className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-2 text-center text-[0.9375rem] font-medium transition-transform active:scale-[0.97] ${dark ? "bg-white text-ink" : "bg-ink text-white"}`}
+                      >
+                        {p.cta}
+                      </Link>
+                    ) : (
+                      <BookButton href={startFree} label={p.cta} dark={dark} />
+                    )}
                   </div>
                 </li>
               );
@@ -365,58 +399,64 @@ export default function PricingPage() {
       </Band>
 
       <Band labelledBy="steps-title" className="!pt-0" plain>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <Reveal>
-            <Label>How it works</Label>
-            <Display id="steps-title" lead="From upload to" rest="sign-off, step by step." stack className="mt-6" />
-          </Reveal>
-          <Reveal inset="12%">
-            <ol className="stagger">
-              {steps.map((s, i) => (
-                <li key={s.title} className="grid grid-cols-[4rem_1fr] gap-4 border-b border-rule py-8 first:pt-0 sm:grid-cols-[6rem_1fr]">
-                  <span className="tnum text-[1.75rem] font-medium leading-none tracking-[-0.03em] text-ink">{String(i + 1).padStart(2, "0")}.</span>
-                  <div>
-                    <h3 className={type.title}>{s.title}</h3>
-                    <p className="mt-3 max-w-md text-base text-ink-soft">{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+        <div className="grid lg:grid-cols-2 lg:gap-x-12">
+          <div className="lg:col-span-2">
+            <Reveal>
+              <Label>How it works</Label>
+            </Reveal>
+          </div>
+          <div className="mt-6">
+            <Reveal>
+              <Display id="steps-title" lead="From upload to" rest="sign-off, step by step." stack className="[text-box:trim-start_cap_alphabetic]" />
+            </Reveal>
+          </div>
+          <div className="mt-12 lg:mt-6">
+            <Reveal inset="12%">
+              <ol className="stagger">
+                {steps.map((s, i) => (
+                  <li key={s.title} className="grid grid-cols-[4rem_1fr] gap-4 border-b border-rule py-8 first:pt-0 last:border-b-0 last:pb-0 sm:grid-cols-[6rem_1fr]">
+                    <span className="tnum text-[1.75rem] font-medium leading-none tracking-[-0.03em] text-ink [text-box:trim-start_cap_alphabetic]">{String(i + 1).padStart(2, "0")}.</span>
+                    <div>
+                      <h3 className={`${type.title} [text-box:trim-start_cap_alphabetic]`}>{s.title}</h3>
+                      <p className="mt-3 max-w-md text-base text-ink-soft">{s.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
         </div>
       </Band>
 
       <Band labelledBy="chat-title" className="!pt-0" plain>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <Reveal>
-            <Label>Why not chat?</Label>
-            <Display id="chat-title" lead="Screenshots in chat" rest="get lost." stack className="mt-6" />
-            <p className="mt-6 max-w-sm text-[1.0625rem] text-ink-soft">WhatsApp is great for talking. Margin keeps track of what still needs fixing.</p>
-          </Reveal>
-          <Reveal inset="12%">
-            <ul className="stagger grid gap-4">
-              {chat.map((c) => (
-                <li key={c.title} className="flex items-start justify-between gap-6 rounded-3xl bg-white p-6 ring-1 ring-black/5">
-                  <div>
-                    <p className="text-xs text-ink-faint">{c.tag}</p>
-                    <h3 className={`mt-4 ${type.title}`}>{c.title}</h3>
-                    <p className="mt-2 max-w-sm text-[0.9375rem] text-ink-soft">{c.body}</p>
-                  </div>
-                  <Icon name={c.icon} />
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </Band>
-
-      <Band id="list" labelledBy="list-title" className="!pt-0">
-        <div className="grid gap-8 rounded-3xl bg-[#f2f2f2] p-6 sm:p-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <Label>Monthly plans</Label>
-            <h2 id="list-title" className={`mt-4 ${type.rowTitle}`}>Get an email when Solo and Studio open.</h2>
+        <div className="grid lg:grid-cols-2 lg:gap-x-12">
+          <div className="lg:col-span-2">
+            <Reveal>
+              <Label>Why not chat?</Label>
+            </Reveal>
           </div>
-          <WaitlistForm source="v2-early-access" onCard />
+          <div className="mt-6">
+            <Reveal>
+              <Display id="chat-title" lead="Screenshots in chat" rest="get lost." stack className="[text-box:trim-start_cap_alphabetic]" />
+              <p className="mt-6 max-w-sm text-[1.0625rem] text-ink-soft">WhatsApp is great for talking. Margin keeps track of what still needs fixing.</p>
+            </Reveal>
+          </div>
+          <div className="mt-12 lg:mt-6">
+            <Reveal inset="12%">
+              <ul className="stagger grid gap-4">
+                {chat.map((c) => (
+                  <li key={c.title} className="flex items-start justify-between gap-6 rounded-3xl bg-white p-6 ring-1 ring-black/5">
+                    <div>
+                      <p className="text-xs text-ink-faint">{c.tag}</p>
+                      <h3 className={`mt-4 ${type.title}`}>{c.title}</h3>
+                      <p className="mt-2 max-w-sm text-[0.9375rem] text-ink-soft">{c.body}</p>
+                    </div>
+                    <Icon name={c.icon} />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </Band>
 

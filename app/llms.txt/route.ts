@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export function GET() {
   return new Response(`# Margin
 
-${tagline} Margin is a visual feedback tool: pin comments on website and app screenshots, images and PDFs, and track each one to done. Clients comment through a guest link without an account.
+${tagline} Margin is a visual feedback tool: pin comments on live websites, web apps, mobile apps, images and PDFs, keep internal notes private and track every fix to done—with unlimited client guests and no client account needed.
 
 ## Pricing
 - Free: 1 active project, unlimited client guests, no card.
@@ -16,8 +16,8 @@ ${tagline} Margin is a visual feedback tool: pin comments on website and app scr
 - Studio forever: ₹${offer.studioInr} / $${offer.studioPrice} once, up to ${offer.studio.members} people, ${offer.studioSpots} seats.
 - Monthly Solo (₹${offer.solo.inr} / $${offer.solo.usd}) and Studio (₹${offer.studio.inr} / $${offer.studio.usd}) open at launch.
 
-## Arriving soon
-- Comments on live websites with a Chrome extension, included for founders.
+## How reviews are set up
+- Ask for access or claim a seat to receive your workspace invite plus the live-site browser tool (sent directly until our Chrome Web Store listing is live) and Android in-app kit; images and PDFs work straight in the browser via guest links.
 
 ## Pages
 - ${siteUrl}/product

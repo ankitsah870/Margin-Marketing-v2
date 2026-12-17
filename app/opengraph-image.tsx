@@ -64,7 +64,7 @@ export default function OpenGraphImage() {
         >
           <div style={{ display: "flex" }}>Websites</div>
           <div style={{ display: "flex" }}>Web apps</div>
-          <div style={{ display: "flex" }}>App screenshots</div>
+          <div style={{ display: "flex" }}>Mobile apps</div>
           <div style={{ display: "flex" }}>Images</div>
           <div style={{ display: "flex" }}>PDFs</div>
         </div>

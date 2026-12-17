@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata: Metadata = pageMeta(
   "/",
   "Margin: website feedback tool for client reviews",
-  "Pay for your projects, not your clients. Pin feedback on website screenshots, images and PDFs. A website feedback tool from India, free to start.",
+  "Pay for your projects, not your clients. Pin client feedback straight onto live websites, web apps, mobile apps, images and PDFs.",
   true,
 );
 

@@ -72,9 +72,9 @@ export const audiences: Audience[] = [
   {
     slug: "design-teams",
     name: "Design teams",
-    summary: "Collect visual feedback on website and app screenshots and design files.",
+    summary: "Collect visual feedback on live websites, mobile apps, images and PDFs.",
     title: "Margin for design teams",
-    lede: "Review website and app screenshots, images and PDFs in one consistent workspace. Critique in context and keep the decisions next to the design.",
+    lede: "Review live websites, web apps, mobile apps, images and PDFs in one consistent workspace. Critique in context and keep decisions next to the work.",
     before: [
       "Critique notes live in a doc nobody reopens.",
       "Stakeholder feedback comes in five formats.",
@@ -99,9 +99,9 @@ export const audiences: Audience[] = [
   {
     slug: "product-teams",
     name: "Product teams",
-    summary: "Review web apps, dashboards and app screenshots, and follow every issue through to resolution.",
+    summary: "Review live web apps, dashboards and mobile apps, and follow every issue through to resolution.",
     title: "Margin for product teams",
-    lede: "Review the web apps, dashboards and app screenshots you are building, flag issues where they appear, and follow every comment until it is resolved.",
+    lede: "Review the live web apps, dashboards and mobile apps you are shipping, flag issues where they appear, and follow every comment until it is resolved.",
     before: [
       "Review comments scattered across chat threads.",
       "Screenshots without enough context to act on.",

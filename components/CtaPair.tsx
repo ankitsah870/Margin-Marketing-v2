@@ -3,7 +3,7 @@ import { claimUrl, startFreeUrl } from "@/content/payment";
 import { ActionLink } from "./ui";
 import { SecondaryLink } from "./v2/kit";
 
-/** The two asks, the same everywhere: start free, or claim a lifetime seat. */
+/** The two asks, the same everywhere: ask for free access, or claim a lifetime seat. */
 export function CtaPair({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-4 ${className}`}>
@@ -11,7 +11,7 @@ export function CtaPair({ tone = "light", className = "" }: { tone?: "light" | "
         {offer.cta}
       </ActionLink>
       <SecondaryLink href={startFreeUrl ?? "/pricing"} tone={tone}>
-        Start free
+        Ask for access
       </SecondaryLink>
     </div>
   );

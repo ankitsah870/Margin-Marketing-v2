@@ -27,7 +27,7 @@ export function V2Footer() {
     <footer className="mx-auto max-w-[90rem] px-6 pb-8 pt-20 sm:px-10 lg:px-16">
       <div className="grid gap-10 border-t border-rule pt-10 sm:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <p className="max-w-xs text-[0.9375rem] text-ink-soft">
-          Pay for your projects, not your clients. Margin is a visual feedback tool for website and app screenshots, images and PDFs.
+          Pay for your projects, not your clients. Margin is a visual feedback tool for live websites, web apps, mobile apps, images and PDFs.
         </p>
         {columns.map((c) => (
           <nav key={c.title} aria-label={`${c.title} links`}>

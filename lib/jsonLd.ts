@@ -15,7 +15,7 @@ export const jsonLd = {
       url: base,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      description: "Visual feedback tool for website and app screenshots, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
+      description: "Visual feedback tool for live websites, web apps, mobile apps, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
       publisher: { "@id": `${base}/#org` },
       offers: [
         lifetime("Free", 0, "INR"),

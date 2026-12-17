@@ -42,7 +42,7 @@ export function V2Nav() {
 
       <div className="flex items-center gap-4">
         <a href={startFreeUrl ?? "/pricing"} className={cta}>
-          Start free
+          Ask for access
         </a>
         {/* Phones: a native disclosure menu, keyboard accessible with no script. */}
         <details className="group relative md:hidden">

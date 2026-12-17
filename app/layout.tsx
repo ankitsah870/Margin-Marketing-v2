@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Margin",
   },
   description:
-    "Pay for your projects, not your clients. Pin feedback on website screenshots, images and PDFs.",
+    "Pay for your projects, not your clients. Pin client feedback onto live websites, web apps, mobile apps, images and PDFs.",
 };
 
 export const viewport: Viewport = {

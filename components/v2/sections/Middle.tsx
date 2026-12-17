@@ -49,7 +49,7 @@ export function HowItWorks() {
             />
           </div>
           <p className="max-w-sm text-[1.0625rem] text-ink-soft lg:justify-self-end">
-            Three steps, whether the work is a website, an app screen, an image
+            Three steps, whether the work is a live site, an app, an image
             or a PDF.
           </p>
         </div>
@@ -131,7 +131,7 @@ export function ReviewBoardDemo() {
           rest="One clear overview."
         />
         <p className="mt-6 max-w-xl text-[1.0625rem] text-ink-soft">
-          Feedback from screenshots, images and PDFs comes
+          Feedback from live websites, web apps, mobile apps, images and PDFs comes
           together in one Review Board. See what’s pending, what’s being
           reviewed and what’s already done.
         </p>

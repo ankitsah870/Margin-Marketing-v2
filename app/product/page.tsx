@@ -7,8 +7,8 @@ import { workflow } from "@/content/workflow";
 
 export const metadata: Metadata = pageMeta(
   "/product",
-  "Product: feedback on screenshots, images and PDFs",
-  "Pin client feedback on design screenshots, images and PDF pages, reply in threads, keep team notes private and track every change to done.",
+  "Product: feedback on live websites, apps, images and PDFs",
+  "Pin client feedback on live websites, web apps, mobile apps, images and PDFs, keep team notes private and track every change to done.",
 );
 
 export default function V2Product() {
@@ -18,7 +18,7 @@ export default function V2Product() {
         <Label>Product</Label>
         <Display as="h1" id="product-title" lead="One workspace" rest="for every review." className="hero-words mt-6 max-w-[11ch]" />
         <p className="hero-rise mt-8 max-w-lg text-[1.125rem] text-ink-soft [--d:500ms]">
-          Website and app screenshots, images and PDFs are all reviewed the same way: pin the spot, talk it
+          Live websites, web apps, mobile apps, images and PDFs are all reviewed the same way: pin the spot, talk it
           through, close it.
         </p>
       </Band>

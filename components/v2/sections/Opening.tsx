@@ -102,9 +102,9 @@ export function Hero() {
           <div className="hero-rise mt-10 grid gap-8 [--d:700ms] lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-xl">
               <p className="text-[1.0625rem] text-white/90">
-                Review website and app screenshots, images and PDFs. Pin
-                feedback to the exact spot, talk it through and keep every
-                decision connected to the work.
+                Pin feedback straight onto live websites, web apps, mobile apps,
+                images and PDFs. Your client clicks the exact spot, leaves a
+                note, and never needs an account.
               </p>
               <p className="mt-4 text-sm text-white/65">
                 Pay for your projects, not your clients. Your client clicks the spot they mean. You see what to change,
@@ -169,27 +169,27 @@ const types: { slug: string; name: string; body: string }[] = [
   {
     slug: "websites",
     name: "Websites",
-    body: "Upload screenshots of your pages and pin comments to them today. Comments on live websites are arriving soon.",
+    body: "Clients click the exact spot on your live page and leave a pinned note—no client account needed.",
   },
   {
     slug: "web-apps",
     name: "Web apps",
-    body: "Upload screenshots of your screens and capture feedback on the interface today. Comments on the live app are arriving soon.",
+    body: "Clients and teammates pin feedback straight onto live charts, tables, filters and forms—no account needed.",
   },
   {
     slug: "mobile-apps",
     name: "Mobile apps",
-    body: "Upload screenshots of your app screens and pin comments to the exact areas that need work.",
+    body: "Testers tap the exact spot inside your live mobile build and send visual notes straight to your board.",
   },
   {
     slug: "images",
     name: "Images",
-    body: "Upload an image and let reviewers pin comments to the exact area they mean.",
+    body: "Share mockups and comps and let clients pin comments right on the pixel, with nothing to install.",
   },
   {
     slug: "pdfs",
     name: "PDFs",
-    body: "Comment on specific areas and pages. Keep document feedback organised and easy to follow.",
+    body: "Collect page-by-page feedback on decks, proposals and brand guides in one tidy link.",
   },
 ];
 
@@ -270,8 +270,8 @@ const features = [
   },
   { title: "Review Board", body: "Every comment moves from To do to Done." },
   {
-    title: "Chrome extension",
-    body: "Arriving soon: comment on live websites from your browser.",
+    title: "Live page reviews",
+    body: "Pin comments straight onto real buttons, cards and sections on your live site or web app.",
   },
   { title: "Activity history", body: "See what changed, who did it and when." },
 ];

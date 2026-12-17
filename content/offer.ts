@@ -28,8 +28,8 @@ export const offer = {
     },
     {
       key: "today",
-      title: "Comment on live websites, when it launches",
-      body: "Arriving soon with our Chrome extension, included for founders at no extra cost.",
+      title: "Live website, app & file reviews",
+      body: "Collect pinned client feedback on live pages, apps, images and PDFs—all included at no extra cost.",
     },
     {
       key: "setup",
@@ -38,6 +38,6 @@ export const offer = {
     },
   ],
   refund: "7-day full refund.",
-  riskReversal: "Or start free with one project.",
+  riskReversal: "Or ask for free access with one active project.",
   shortTerms: "Founding lifetime: pay once. 50 seats.",
 } as const;

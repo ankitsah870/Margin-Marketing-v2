@@ -53,8 +53,8 @@ export function WhoItsFor() {
 const principles = [
   { title: "Internal notes stay internal", body: "Notes marked internal are visible to your team only, kept apart from client-visible comments." },
   { title: "Clients see what you share", body: "Your client sees the comments shared with them and can reply in those threads." },
-  { title: "You start every website review", body: "Arriving soon with the Chrome extension: a live review begins when you choose Start review, and you can pause, resume or end it." },
-  { title: "You know which account is connected", body: "Arriving soon with the Chrome extension: it shows which Margin account it’s connected to." },
+  { title: "You choose when a review runs", body: "A live review starts only when you turn it on, and you can pause, resume or end it at any time." },
+  { title: "Only on the work you share", body: "You see which workspace is active and keep feedback strictly on the sites, apps and files you choose." },
 ];
 
 /** Heading on the left, numbered principles on the right: a list, not a box. */
@@ -94,9 +94,9 @@ export function Trust() {
 /* ---------- 11 Get started ---------- */
 
 const startSteps = [
-  { title: "Create a project", body: "Add the website, web app, app screens, images or PDFs you want reviewed." },
-  { title: "Connect Margin", body: "Screenshots, images and PDFs work in your browser with nothing to install. Comments on live websites are arriving soon." },
-  { title: "Share and review", body: "Invite your client or team, collect feedback and move comments towards resolution." },
+  { title: "Create a project", body: "Add the live website, web app, mobile app, image or PDF you want reviewed." },
+  { title: "Ask for access or claim a seat", body: "Write in once and we set up your workspace with everything needed for your team and clients." },
+  { title: "Collect and close feedback", body: "Clients pin what needs changing with no account required, and you move each note to Done." },
 ];
 
 /** The dark blue artwork as the stage: heading and button on one side, the steps on a white panel. */
@@ -134,36 +134,40 @@ export function GetStarted() {
 export const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
     q: "What is Margin?",
-    a: "Margin is a visual feedback platform. Your team and your clients pin comments to the exact spot on a website screenshot, app screenshot, image or PDF, discuss them in threads and track each one until it’s done.",
+    a: "Margin is a visual feedback workspace. Your team and your clients click the exact spot on a live website, web app, mobile app, image or PDF, discuss changes in threads and track each one until it’s Done.",
   },
   {
     q: "What can I review with Margin?",
-    a: "Screenshots of websites and apps, images and PDFs work today, with the same pins, threads and statuses. Comments on live websites are arriving soon with our Chrome extension.",
+    a: "Live websites, web apps, mobile app builds, images and PDFs—all with the same numbered pins, private team notes and Review Board.",
     link: { href: "/product", label: "See every review type" },
   },
   {
     q: "How does website feedback work?",
-    a: "Upload screenshots of your pages and pin comments to them today. With our Chrome extension, arriving soon, you’ll open the live site, click the Margin icon and choose Start review.",
+    a: "Open your live site, click the exact spot you want changed and write a note—each pin stays attached to that page element with its own thread, while the Review Board tracks it to Done.",
     link: { href: "/product#websites", label: "Website reviews" },
   },
   {
+    q: "How are live reviews set up once I ask for access?",
+    a: "When you ask for access or claim a seat, we send your workspace invite along with everything needed to start: a lightweight browser review tool for live websites and web apps (sent directly until our Chrome Web Store listing is live), our Android in-app kit for mobile builds, and zero-install guest links for images and PDFs.",
+  },
+  {
     q: "Can I review web applications and dashboards?",
-    a: "Yes. Upload screenshots and pin comments to the exact chart, table, filter or form that needs work. Comments on the live app are arriving soon.",
+    a: "Yes. Reviewers pin comments straight onto live charts, tables, filters and forms, and every note lands on the same Review Board.",
     link: { href: "/product#web-apps", label: "Web app reviews" },
   },
   {
     q: "Can I review mobile applications?",
-    a: "Yes, as screenshots. Upload your app screens as images and pin comments to the exact area that needs work.",
+    a: "Yes. Testers send pinned visual feedback straight from your live Android app build to your Review Board without taking and sending manual screenshots.",
     link: { href: "/product#mobile-apps", label: "Mobile app reviews" },
   },
   {
     q: "Can I review images and PDFs?",
-    a: "Yes. Upload an image and reviewers pin comments to the exact area they mean. In PDFs, comments point to specific areas on specific pages.",
+    a: "Yes. Upload an image and reviewers pin comments to the exact area they mean. In PDFs, comments point to specific areas on specific pages, with nothing to install.",
     link: { href: "/product#images", label: "Image and PDF reviews" },
   },
   {
     q: "Do my clients need a Margin account?",
-    a: "Your clients comment without signing up: send them a guest link for images and PDFs.",
+    a: "No. Clients never pay or create an account—they review images and PDFs through a single guest link, and live websites using the review setup we include when you onboard.",
   },
   {
     q: "Can clients see internal notes?",
@@ -176,12 +180,8 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
     link: { href: "/#review-board", label: "See the Review Board" },
   },
   {
-    q: "What will the Chrome extension do?",
-    a: "It’s arriving soon and lets you pin comments on live websites, included for founders. Screenshots, images and PDFs already work without it.",
-  },
-  {
     q: "How do I get started with Margin?",
-    a: `Start free with one project and unlimited client guests, no card needed. Or take a founding lifetime seat for ₹${offer.inr.toLocaleString("en-IN")} ($${offer.price}).`,
+    a: `Ask for free access (one project and unlimited client guests, no card needed) or claim a founding lifetime seat for ₹${offer.inr.toLocaleString("en-IN")} ($${offer.price}). Write in once and we’ll send your login and onboarding setup.`,
     link: { href: "/pricing", label: "See pricing" },
   },
 ];

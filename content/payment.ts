@@ -10,6 +10,6 @@ export function bookingUrl(subject: string, lines: string[]) {
   return `mailto:${bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export const startFreeUrl = bookingUrl("Start free", ["Name", "What you want to review"]);
+export const startFreeUrl = bookingUrl("Ask for access", ["Name", "What you want to review"]);
 export const claimUrl = bookingUrl("Claim a lifetime seat", ["Name", "Website or portfolio"]);
 export const claimStudioUrl = bookingUrl("Claim a lifetime Studio seat", ["Name", "Website or portfolio", "Team size"]);
