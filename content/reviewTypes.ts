@@ -16,14 +16,14 @@ export const reviewTypes: ReviewType[] = [
     slug: "websites",
     tab: "Websites",
     title: "Website reviews",
-    lede: "Review live websites with the Margin Chrome extension. Pin a comment to any element on the page and talk it through right there.",
+    lede: "Clients click the exact spot on your live page and leave a pinned note—no client account needed.",
     stageCaption:
-      "Pins attach to page elements on the live site, so a comment about the pricing card stays on the pricing card.",
+      "Pins attach to real elements on the live site, so a comment about the pricing card stays on the pricing card.",
     linkLabel: "More on website reviews",
     points: [
       {
         title: "Comment on the real page",
-        body: "Open the site, start a review from the extension and click the element you want to talk about. A numbered pin marks the spot.",
+        body: "Start a review right on the live site and click the exact element you want to discuss. A numbered pin marks the spot.",
       },
       {
         title: "Threads, not message chains",
@@ -31,16 +31,16 @@ export const reviewTypes: ReviewType[] = [
       },
       {
         title: "Pick up where you left off",
-        body: "Start, resume or end a review from the extension popup. Your pins are waiting when you come back.",
+        body: "Pause, resume or finish a review anytime. Your pinned comments stay anchored right where you left them.",
       },
     ],
-    railNote: "Website reviews run through the Chrome extension. Clients can review without learning a new tool.",
+    railNote: "Feedback stays attached to real page elements instead of drifting across emails and chats.",
   },
   {
     slug: "web-apps",
     tab: "Web apps",
     title: "Web app & dashboard reviews",
-    lede: "Review web apps and dashboards screen by screen. Pin comments to the exact chart, table, filter or form that needs work.",
+    lede: "Clients and teammates pin feedback straight onto live charts, tables, filters and forms—no client account needed.",
     stageCaption:
       "A comment about the revenue chart stays on the revenue chart, even on a dashboard with dozens of panels.",
     linkLabel: "More on web app reviews",
@@ -58,31 +58,31 @@ export const reviewTypes: ReviewType[] = [
         body: "Web app comments land on the same Review Board as everything else, from To do to Done.",
       },
     ],
-    railNote: "Supported setups for web app and dashboard reviews will be listed here before launch.",
+    railNote: "Built for staging and production web apps, dashboards and internal tools.",
   },
   {
     slug: "mobile-apps",
     tab: "Mobile apps",
     title: "Mobile app reviews",
-    lede: "Collect visual feedback on app screens, point at the exact area that needs work, and keep every app conversation in one place.",
+    lede: "Testers tap the exact spot inside your live mobile build and send visual notes straight to your Review Board.",
     stageCaption:
-      "Each comment is pinned to a spot on a specific screen, so “the button on the login screen” never needs explaining again.",
+      "Each comment is pinned to a spot on the app screen, so “the button on the login screen” never needs explaining again.",
     linkLabel: "More on mobile app reviews",
     points: [
       {
-        title: "Feedback per screen",
-        body: "Comments belong to the screen they are about. Move between screens without losing track of what was said where.",
+        title: "Live in-app feedback",
+        body: "Reviewers capture and pin issues directly from the running app—no taking and emailing manual screenshots.",
       },
       {
         title: "Point at the problem",
-        body: "Place a pin on the exact area that needs improvement, then describe it in a thread your team can reply to.",
+        body: "Tap the exact area on screen and write what needs fixing. Sensitive password and card fields stay hidden automatically.",
       },
       {
         title: "App feedback, organised",
         body: "App comments land on the same Review Board as everything else, with the same statuses from To do to Done.",
       },
     ],
-    railNote: "Supported devices and capture steps for app reviews will be listed here before launch.",
+    railNote: "Designed for live Android builds—offline notes save on the phone and sync once connected.",
   },
   {
     slug: "images",

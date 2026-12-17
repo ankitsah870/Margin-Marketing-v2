@@ -1,12 +1,12 @@
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
-import { isHuman, isRateLimited, isValidEmail, joinFounding } from "@/lib/waitlist";
+import { clientIp, isHuman, isRateLimited, parseJsonObject } from "@/lib/guard";
+import { hasAlertChannel, sendFounderAlert } from "@/lib/notify";
+import { getEmailValidationError, joinFounding } from "@/lib/waitlist";
 
 export async function POST(req: Request) {
-  let body: { email?: unknown; company?: unknown; source?: unknown; token?: unknown };
-  try {
-    body = await req.json();
-  } catch {
+  const body = await parseJsonObject(req);
+  if (!body) {
     return NextResponse.json({ error: "Send the form as JSON." }, { status: 400 });
   }
 
@@ -16,12 +16,13 @@ export async function POST(req: Request) {
   }
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!isValidEmail(email)) {
-    return NextResponse.json({ error: "Enter an email address like name@studio.com." }, { status: 400 });
+  const emailError = getEmailValidationError(email);
+  if (emailError) {
+    return NextResponse.json({ field: "email", error: emailError }, { status: 400 });
   }
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (isRateLimited(ip)) {
+  const ip = clientIp(req);
+  if (isRateLimited(`waitlist:${ip}`)) {
     return NextResponse.json(
       { error: "Too many sign-ups from this connection. Try again in a few minutes." },
       { status: 429 },
@@ -35,17 +36,32 @@ export async function POST(req: Request) {
     );
   }
 
+  const source = typeof body.source === "string" ? body.source.slice(0, 40) : undefined;
   try {
-    const result = await joinFounding(email, typeof body.source === "string" ? body.source.slice(0, 40) : undefined);
+    const result = await joinFounding(email, source);
     if (result) revalidateTag("founding-spots");
-    // Without Supabase configured (local dev), report a founding spot so the flow can be tried.
+
+    if (hasAlertChannel()) {
+      await sendFounderAlert({
+        subject: `[Margin Waitlist] New sign-up: ${email}`,
+        heading: "New waitlist sign-up",
+        fields: [
+          { label: "Email", value: email, href: `mailto:${email}` },
+          { label: "Selection", value: source ?? "general" },
+        ],
+        text: `Email: ${email}\nSelection: ${source ?? "general"}`,
+        replyTo: email,
+        ctaLabel: "Email this subscriber",
+      });
+    }
+
     return NextResponse.json({
       ok: true,
       founding: result?.founding ?? true,
       spotsLeft: result?.spotsLeft ?? null,
     });
   } catch (err) {
-    console.error("[founding-100]", err);
+    console.error("[waitlist]", err);
     return NextResponse.json(
       { error: "We couldn't save your email just now. Try again in a moment." },
       { status: 500 },

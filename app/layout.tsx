@@ -20,26 +20,14 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
-// Pages show the live Founding 100 count, so re-render them at most once a minute.
-export const revalidate = 60;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Margin: feedback that stays with the work",
+    default: "Margin: website feedback tool for client reviews",
     template: "%s | Margin",
   },
   description:
-    "Margin is a visual feedback and review workspace for websites, web apps, dashboards, mobile apps, images and PDFs. Pin comments to the work, keep team notes private and track every change to done.",
-  // "./" resolves to each page's own path, so every page names itself as canonical.
-  alternates: { canonical: "./" },
-  openGraph: {
-    type: "website",
-    siteName: "Margin",
-    url: "./",
-  },
-  // Kept out of search while the first site is still live, so Google never sees two copies of the same content.
-  robots: { index: false, follow: false },
+    "Pay for your projects, not your clients. Pin client feedback onto live websites, web apps, mobile apps, images and PDFs.",
 };
 
 export const viewport: Viewport = {

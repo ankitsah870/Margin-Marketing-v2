@@ -1,0 +1,8 @@
+# Netlify detects Next.js and adds its own adapter; these pin the build.
+# Set in Netlify's site settings, never here: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SITE_URL.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

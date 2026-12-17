@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { getEmailValidationError } from "@/lib/email";
 import { CheckIcon } from "../icons";
 
 // Cloudflare Turnstile bot check. Off when no site key is set (local development).
@@ -15,7 +16,7 @@ declare global {
 type State =
   | { kind: "idle" }
   | { kind: "sending" }
-  | { kind: "done"; founding: boolean }
+  | { kind: "done" }
   | { kind: "error"; message: string };
 
 export function WaitlistForm({
@@ -42,8 +43,9 @@ export function WaitlistForm({
     const company = String(form.get("company") ?? "");
     const token = String(form.get("cf-turnstile-response") ?? "");
 
-    if (!email) {
-      setState({ kind: "error", message: "Enter your email address to join the Founding 100." });
+    const emailProblem = getEmailValidationError(email);
+    if (emailProblem) {
+      setState({ kind: "error", message: emailProblem });
       inputRef.current?.focus();
       return;
     }
@@ -55,7 +57,7 @@ export function WaitlistForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, company, source, token }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; founding?: boolean };
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         setState({ kind: "error", message: data.error ?? "We couldn't save your email. Try again." });
         inputRef.current?.focus();
@@ -63,9 +65,9 @@ export function WaitlistForm({
         if (botCheckRef.current) window.turnstile?.reset(botCheckRef.current);
         return;
       }
-      setState({ kind: "done", founding: data.founding !== false });
+      setState({ kind: "done" });
     } catch {
-      setState({ kind: "error", message: "No connection. Check your internet and try again." });
+      setState({ kind: "error", message: "Couldn't reach the server right now. Check your internet and try again." });
     }
   }
 
@@ -82,12 +84,10 @@ export function WaitlistForm({
         </span>
         <p className={dark ? "text-paper" : "text-ink"}>
           <strong className="block text-base font-semibold">
-            {state.founding ? "You’re in the Founding 100." : "You’re on the list."}
+            You’re on the list.
           </strong>
           <span className={`text-sm ${dark ? "text-paper/75" : "text-ink-soft"}`}>
-            {state.founding
-              ? "We’ll email you to confirm your founding spot and book your setup call."
-              : "The Founding 100 is full, so we’ll invite you to early access as soon as there’s room."}
+            We’ll email you when your invite is ready.
           </span>
         </p>
       </div>
@@ -118,6 +118,9 @@ export function WaitlistForm({
           autoComplete="email"
           inputMode="email"
           placeholder="name@studio.com"
+          onChange={() => {
+            if (state.kind === "error") setState({ kind: "idle" });
+          }}
           aria-invalid={hasError || undefined}
           aria-describedby={hasError ? errorId : undefined}
           className={[
@@ -140,7 +143,7 @@ export function WaitlistForm({
           disabled={state.kind === "sending"}
           className={`h-12 shrink-0 cursor-pointer rounded-full px-6 text-base font-medium disabled:cursor-wait disabled:opacity-70 ${dark ? "bg-white text-ink hover:bg-card" : "bg-ink text-white hover:bg-black"}`}
         >
-          {state.kind === "sending" ? "Joining…" : "Join the Founding 100"}
+          {state.kind === "sending" ? "Joining…" : "Join the free list"}
         </button>
       </div>
       {turnstileKey && (

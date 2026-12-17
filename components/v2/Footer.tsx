@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { audiences } from "@/content/audiences";
+import { bookingEmail, contactPath } from "@/content/payment";
 import { reviewTypes } from "@/content/reviewTypes";
-import { art, shots } from "./kit";
 
 const columns = [
   {
@@ -15,9 +15,10 @@ const columns = [
   {
     title: "Margin",
     links: [
-      { href: "/early-access", label: "Early access" },
+      { href: "/pricing", label: "Pricing" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
+      { href: contactPath, label: "Contact" },
     ],
   },
 ];
@@ -27,7 +28,7 @@ export function V2Footer() {
     <footer className="mx-auto max-w-[90rem] px-6 pb-8 pt-20 sm:px-10 lg:px-16">
       <div className="grid gap-10 border-t border-rule pt-10 sm:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <p className="max-w-xs text-[0.9375rem] text-ink-soft">
-          Margin is a visual feedback platform for reviewing websites, web apps, mobile apps, images and PDFs.
+          Pay for your projects, not your clients. Margin is a visual feedback tool for live websites, web apps, mobile apps, images and PDFs.
         </p>
         {columns.map((c) => (
           <nav key={c.title} aria-label={`${c.title} links`}>
@@ -45,12 +46,14 @@ export function V2Footer() {
         ))}
       </div>
       {/* The wordmark set as type, running the full width of the page. */}
-      <p aria-hidden className="mt-20 select-none font-display text-[clamp(6rem,24vw,22rem)] leading-[0.8] tracking-[-0.04em] text-ink">
+      <p aria-hidden className="mt-20 select-none font-display text-[clamp(6rem,24vw,22rem)] leading-[0.95] tracking-[-0.04em] text-ink">
         margin<span className="text-electric">.</span>
       </p>
-      <p className="mt-6 text-sm text-ink-faint">© 2026 Margin</p>
-      <p className="mt-2 text-xs text-ink-faint">
-        Photos and artwork from Unsplash by {[...new Set([...Object.values(art), ...Object.values(shots)].map((a) => a.credit))].join(", ")}.
+      <p className="mt-8 text-sm text-ink-faint sm:mt-12">
+        © 2026 Margin · Operated by Ankit Sah, India ·{" "}
+        <Link href={contactPath} className="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink">
+          {bookingEmail}
+        </Link>
       </p>
     </footer>
   );

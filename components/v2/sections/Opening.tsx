@@ -5,13 +5,13 @@ import { ArrowUpRightIcon } from "../../icons";
 import { PinMark } from "../../pins/Pin";
 import { Reveal } from "../../Reveal";
 import { ScrubText } from "../../ScrubText";
-import { ActionLink, maskWords } from "../../ui";
+import { CtaPair } from "../../CtaPair";
+import { maskWords } from "../../ui";
 import {
   Abstract,
   Band,
   Display,
   Label,
-  SecondaryLink,
   art,
   type,
 } from "../kit";
@@ -102,23 +102,16 @@ export function Hero() {
           <div className="hero-rise mt-10 grid gap-8 [--d:700ms] lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-xl">
               <p className="text-[1.0625rem] text-white/90">
-                Review websites, web apps, mobile apps, images and PDFs. Pin
-                feedback to the exact spot, talk it through and keep every
-                decision connected to the work.
+                Pin feedback straight onto live websites, web apps, mobile apps,
+                images and PDFs. Your client clicks the exact spot, leaves a
+                note, and never needs an account.
               </p>
               <p className="mt-4 text-sm text-white/65">
-                Your client clicks the spot they mean. You see what to change,
+                Pay for your projects, not your clients. Your client clicks the spot they mean. You see what to change,
                 talk it through and close it when it’s done.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <ActionLink href="/early-access" tone="light">
-                Get early access
-              </ActionLink>
-              <SecondaryLink href="/product" tone="dark">
-                See the product
-              </SecondaryLink>
-            </div>
+            <CtaPair tone="dark" />
           </div>
         </div>
       </div>
@@ -176,27 +169,27 @@ const types: { slug: string; name: string; body: string }[] = [
   {
     slug: "websites",
     name: "Websites",
-    body: "Review live websites with the Margin Chrome extension. Pin comments directly to page elements and keep feedback connected to the actual experience.",
+    body: "Clients click the exact spot on your live page and leave a pinned note—no client account needed.",
   },
   {
     slug: "web-apps",
     name: "Web apps",
-    body: "Review web apps and dashboards screen by screen. Capture feedback on the interface and keep product discussions organised.",
+    body: "Clients and teammates pin feedback straight onto live charts, tables, filters and forms—no account needed.",
   },
   {
     slug: "mobile-apps",
     name: "Mobile apps",
-    body: "Collect visual feedback on mobile app screens, point to the exact areas that need work and keep every app conversation in one place.",
+    body: "Testers tap the exact spot inside your live mobile build and send visual notes straight to your board.",
   },
   {
     slug: "images",
     name: "Images",
-    body: "Upload an image and let reviewers pin comments to the exact area they mean.",
+    body: "Share mockups and comps and let clients pin comments right on the pixel, with nothing to install.",
   },
   {
     slug: "pdfs",
     name: "PDFs",
-    body: "Comment on specific areas and pages. Keep document feedback organised and easy to follow.",
+    body: "Collect page-by-page feedback on decks, proposals and brand guides in one tidy link.",
   },
 ];
 
@@ -246,7 +239,7 @@ export function ReviewTypes() {
                 <ArrowUpRightIcon
                   size={18}
                   aria-hidden
-                  className="hidden shrink-0 text-ink-faint transition-[transform,color] duration-300 group-hover:rotate-45 group-hover:text-electric sm:block"
+                  className="hidden shrink-0 text-ink-faint transition-[rotate,color] duration-300 group-hover:rotate-45 group-hover:text-electric sm:block"
                 />
                 <span className="sr-only">
                   Read more about {t.name.toLowerCase()} reviews
@@ -277,8 +270,8 @@ const features = [
   },
   { title: "Review Board", body: "Every comment moves from To do to Done." },
   {
-    title: "Chrome extension",
-    body: "Review live websites from your browser.",
+    title: "Live page reviews",
+    body: "Pin comments straight onto real buttons, cards and sections on your live site or web app.",
   },
   { title: "Activity history", body: "See what changed, who did it and when." },
 ];
@@ -292,14 +285,11 @@ export function Features() {
         <Display
           id="features-title"
           lead="Everything a review needs."
-          rest="Nothing it doesn’t."
+          rest="All in one place."
           stack
           className="mt-6"
         />
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <ActionLink href="/early-access">Get early access</ActionLink>
-          <SecondaryLink href="/product">See the product</SecondaryLink>
-        </div>
+        <CtaPair className="mt-8" />
       </Reveal>
       <Reveal inset="18%">
         <FeatureSteps features={features} />

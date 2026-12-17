@@ -12,7 +12,7 @@
   --color-ink: #15161a;
   --color-ink-soft: #52555f;
   --color-ink-faint: #676a74;
-  --color-mute: #8c8f98;
+  --color-mute: #80838d;
   --color-line: #e4e4e9;
   --color-line-soft: #ededf1;
 
@@ -147,6 +147,12 @@ body {
   }
   .word > span {
     display: inline-block;
+  }
+  /* Slanted letters lean past the word's box; widen the mask so their tops aren't cut. */
+  .italic .word,
+  .word:has(> .italic) {
+    padding-inline: 0.12em;
+    margin-inline: -0.12em;
   }
   .reveal-armed .word > span {
     transform: translateY(110%);

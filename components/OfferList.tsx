@@ -3,8 +3,8 @@ import { CheckIcon, LockIcon } from "./icons";
 import { PinMark } from "./pins/Pin";
 
 const icon = {
-  free: <PinMark n={1} size="sm" />,
-  price: (
+  today: <PinMark n={1} size="sm" />,
+  lifetime: (
     <span className="grid size-6 place-items-center rounded-full bg-ink text-white">
       <LockIcon size={13} />
     </span>
@@ -16,11 +16,11 @@ const icon = {
   ),
 } as const;
 
-/** What a founding member gets, plus the risk reversal. */
+/** What a lifetime seat includes, plus the free fallback. */
 export function OfferList({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
-      <p className="text-sm text-ink-faint">What founding members get</p>
+      <p className="text-sm text-ink-faint">What a seat includes</p>
       <ul className="mt-3 space-y-2.5 in-[.v2]:mt-4 in-[.v2]:space-y-2">
         {offer.includes.map((item) => (
           <li key={item.key} className="flex gap-3.5 in-[.v2]:gap-4 rounded-2xl bg-white p-4 text-left">

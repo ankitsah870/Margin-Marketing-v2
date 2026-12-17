@@ -4,18 +4,14 @@ import { Faq, GetStarted, Trust, WhoItsFor } from "@/components/v2/sections/Clos
 import { Collaboration, HowItWorks, ReviewBoardDemo } from "@/components/v2/sections/Middle";
 import { Features, Hero, ReviewTypes, WhyMargin } from "@/components/v2/sections/Opening";
 import { jsonLd } from "@/lib/jsonLd";
+import { pageMeta } from "@/lib/site";
 
-const title = "Margin — Visual Feedback & Website Review Platform";
-const description =
-  "Review websites, web apps, mobile apps, images and PDFs with Margin. Pin contextual feedback, collaborate with clients and manage every review in one workspace.";
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export const metadata: Metadata = pageMeta(
+  "/",
+  "Margin: website feedback tool for client reviews",
+  "Pay for your projects, not your clients. Pin client feedback straight onto live websites, web apps, mobile apps, images and PDFs.",
+  true,
+);
 
 /*
  * No FAQPage schema: Google now shows FAQ rich results only for authoritative government and health sites,

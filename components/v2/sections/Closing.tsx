@@ -1,8 +1,11 @@
 import Link from "next/link";
 import type { AudienceSlug } from "@/content/audiences";
-import { ArrowUpRightIcon, ChevronDownIcon, LockIcon } from "../../icons";
-import { ActionLink, PhotoCard } from "../../ui";
+import { ArrowUpRightIcon, LockIcon } from "../../icons";
+import { CtaPair } from "../../CtaPair";
+import { PhotoCard } from "../../ui";
+import { offer } from "@/content/offer";
 import { Abstract, Band, Display, Label, SecondaryLink, shots, type } from "../kit";
+import { FaqSection, type FaqItem } from "../FaqSection";
 
 /* ---------- 09 Who it’s for ---------- */
 
@@ -51,8 +54,8 @@ export function WhoItsFor() {
 const principles = [
   { title: "Internal notes stay internal", body: "Notes marked internal are visible to your team only, kept apart from client-visible comments." },
   { title: "Clients see what you share", body: "Your client sees the comments shared with them and can reply in those threads." },
-  { title: "You start every website review", body: "On a live site, a review begins when you choose Start review in the extension. You can pause, resume or end it." },
-  { title: "You know which account is connected", body: "The Chrome extension shows which Margin account it’s connected to." },
+  { title: "You choose when a review runs", body: "A live review starts only when you turn it on, and you can pause, resume or end it at any time." },
+  { title: "Only on the work you share", body: "You see which workspace is active and keep feedback strictly on the sites, apps and files you choose." },
 ];
 
 /** Heading on the left, numbered principles on the right: a list, not a box. */
@@ -92,9 +95,9 @@ export function Trust() {
 /* ---------- 11 Get started ---------- */
 
 const startSteps = [
-  { title: "Create a project", body: "Add the website, web app, app screens, images or PDFs you want reviewed." },
-  { title: "Connect Margin", body: "When you review websites, install the Chrome extension and connect it to your Margin account." },
-  { title: "Share and review", body: "Invite your client or team, collect feedback and move comments towards resolution." },
+  { title: "Create a project", body: "Add the live website, web app, mobile app, image or PDF you want reviewed." },
+  { title: "Ask for access or claim a seat", body: "Write in once and we set up your workspace with everything needed for your team and clients." },
+  { title: "Collect and close feedback", body: "Clients pin what needs changing with no account required, and you move each note to Done." },
 ];
 
 /** The dark blue artwork as the stage: heading and button on one side, the steps on a white panel. */
@@ -107,7 +110,7 @@ export function GetStarted() {
           <Label tone="dark">Get started</Label>
           <Display id="start-title" tone="dark" lead="Your next review" rest="starts with a project." className="mt-6 max-w-[14ch]" />
           <div className="mt-10">
-            <ActionLink href="/early-access" tone="light">Get early access</ActionLink>
+            <CtaPair tone="dark" />
           </div>
         </div>
         <ol className="stagger relative divide-y divide-rule rounded-3xl bg-white/90 px-6 backdrop-blur sm:px-8">
@@ -129,43 +132,47 @@ export function GetStarted() {
 /* ---------- 12 FAQ ---------- */
 
 /** Answers state only what Margin does today; links point to the part of the site that shows it. */
-export const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
+export const faqs: FaqItem[] = [
   {
     q: "What is Margin?",
-    a: "Margin is a visual feedback platform. Your team and your clients pin comments to the exact spot on a website, web app, mobile app screen, image or PDF, discuss them in threads and track each one until it’s done.",
+    a: "Margin is a visual feedback workspace. Your team and your clients click the exact spot on a live website, web app, mobile app, image or PDF, discuss changes in threads and track each one until it’s Done.",
   },
   {
     q: "What can I review with Margin?",
-    a: "Five kinds of work: live websites, web apps and dashboards, mobile app screens, images and PDFs. They all use the same pins, threads and statuses.",
+    a: "Live websites, web apps, mobile app builds, images and PDFs—all with the same numbered pins, private team notes and Review Board.",
     link: { href: "/product", label: "See every review type" },
   },
   {
     q: "How does website feedback work?",
-    a: "Open the site, click the Margin icon in Chrome and choose Start review. Click any element on the page to leave a numbered comment on it. Comments appear in your Margin workspace, where your team replies and tracks them.",
+    a: "Open your live site, click the exact spot you want changed and write a note—each pin stays attached to that page element with its own thread, while the Review Board tracks it to Done.",
     link: { href: "/product#websites", label: "Website reviews" },
   },
   {
+    q: "How are live reviews set up once I ask for access?",
+    a: "When you ask for access or claim a seat, we send your workspace invite along with everything needed to start: a lightweight browser review tool for live websites and web apps (sent directly until our Chrome Web Store listing is live), our Android in-app kit for mobile builds, and zero-install guest links for images and PDFs.",
+  },
+  {
     q: "Can I review web applications and dashboards?",
-    a: "Yes. Web apps and dashboards are reviewed screen by screen, with comments pinned to the exact chart, table, filter or form that needs work.",
+    a: "Yes. Reviewers pin comments straight onto live charts, tables, filters and forms, and every note lands on the same Review Board.",
     link: { href: "/product#web-apps", label: "Web app reviews" },
   },
   {
     q: "Can I review mobile applications?",
-    a: "Yes. You review mobile app screens and pin comments to the exact area that needs work. Comments are organised by screen, so every app conversation stays in one place.",
+    a: "Yes. Testers send pinned visual feedback straight from your live Android app build to your Review Board without taking and sending manual screenshots.",
     link: { href: "/product#mobile-apps", label: "Mobile app reviews" },
   },
   {
     q: "Can I review images and PDFs?",
-    a: "Yes. Upload an image and reviewers pin comments to the exact area they mean. In PDFs, comments point to specific areas on specific pages.",
+    a: "Yes. Upload an image and reviewers pin comments to the exact area they mean. In PDFs, comments point to specific areas on specific pages, with nothing to install.",
     link: { href: "/product#images", label: "Image and PDF reviews" },
   },
   {
     q: "Do my clients need a Margin account?",
-    a: "You invite your client to the project they’re reviewing. They see the comments shared with them and reply in the same threads.",
+    a: "No. Clients never pay or create an account—they review images and PDFs through a single guest link, and live websites using the review setup we include when you onboard.",
   },
   {
     q: "Can clients see internal notes?",
-    a: "No. Internal notes are visible to your team only. Clients see the comments you share with them.",
+    a: "Internal notes are for your team only. Clients see the comments you share with them.",
     link: { href: "/#collaboration", label: "Team and client views" },
   },
   {
@@ -174,48 +181,13 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
     link: { href: "/#review-board", label: "See the Review Board" },
   },
   {
-    q: "Why do I need the Chrome extension?",
-    a: "The extension is how you review live websites. It lets you start a review on the page and pin comments to page elements. Images and PDFs are uploaded to Margin instead.",
-  },
-  {
     q: "How do I get started with Margin?",
-    a: "Margin is in early access. Join the Founding 100 and we’ll email you when your invite is ready.",
-    link: { href: "/early-access", label: "Get early access" },
+    a: `Ask for free access (one project and unlimited client guests, no card needed) or claim a founding lifetime seat for ₹${offer.inr.toLocaleString("en-IN")} ($${offer.price}). Write in once and we’ll send your login and onboarding setup.`,
+    link: { href: "/pricing", label: "See pricing" },
   },
 ];
 
 export function Faq() {
-  return (
-    <Band id="faq" labelledBy="faq-title">
-      {/* Same as Trust: the heading's capitals and the first question's start level. */}
-      <div className="grid lg:grid-cols-[1fr_1.6fr] lg:gap-x-12">
-        <div className="lg:col-span-2">
-          <Label>Questions</Label>
-        </div>
-        <div className="mt-8">
-          <Display id="faq-title" lead="Good to know" rest="before your next review." className="max-w-[11ch] [text-box:trim-start_cap_alphabetic]" />
-        </div>
-        {/* Native <details>: keyboard accessible, and every answer is in the HTML for search engines. */}
-        <div className="stagger mt-12 self-start lg:mt-8">
-          {faqs.map((f) => (
-            <details key={f.q} className="group border-t border-rule first:border-t-0">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-8 group-first:pt-0 [&::-webkit-details-marker]:hidden">
-                <h3 className={`${type.title} [text-box:trim-both_cap_alphabetic]`}>{f.q}</h3>
-                <ChevronDownIcon size={18} aria-hidden className="-my-1 shrink-0 text-ink-faint transition-transform duration-300 group-open:rotate-180" />
-              </summary>
-              <div className="-mt-2 max-w-2xl pb-8 text-base text-ink-soft">
-                <p>{f.a}</p>
-                {f.link && (
-                  <p className="mt-6">
-                    <SecondaryLink href={f.link.href}>{f.link.label}</SecondaryLink>
-                  </p>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </Band>
-  );
+  return <FaqSection id="faq" label="Questions" lead="Good to know" rest="before your next review." items={faqs} />;
 }
 

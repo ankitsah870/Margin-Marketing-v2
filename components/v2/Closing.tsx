@@ -1,5 +1,5 @@
-import { ActionLink } from "../ui";
-import { Abstract, Band, Display, Label, SecondaryLink } from "./kit";
+import { CtaPair } from "../CtaPair";
+import { Abstract, Band, Display, Label } from "./kit";
 
 /** Closing band on every v2 page: the dark light-streak artwork with the one remaining ask. */
 export function Closing() {
@@ -14,17 +14,10 @@ export function Closing() {
           <Display id="closing-title" tone="dark" lead="Never ask “which button?”" rest="again." className="max-w-[12ch]" />
           <div className="max-w-sm lg:justify-self-end">
             <p className="text-[1.0625rem] text-white/80">
-              Keep every comment connected to the work. Give your team and clients a clearer way to review, discuss and
+              Pay for your projects, not your clients. Keep every comment connected to the work. Give your team and clients a clearer way to review, discuss and
               resolve feedback.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <ActionLink href="/early-access" tone="light">
-                Get early access
-              </ActionLink>
-              <SecondaryLink href="/product" tone="dark">
-                See the product
-              </SecondaryLink>
-            </div>
+            <CtaPair tone="dark" className="mt-8" />
           </div>
         </div>
       </Abstract>
