@@ -239,7 +239,7 @@ export function ReviewTypes() {
                 <ArrowUpRightIcon
                   size={18}
                   aria-hidden
-                  className="hidden shrink-0 text-ink-faint transition-[transform,color] duration-300 group-hover:rotate-45 group-hover:text-electric sm:block"
+                  className="hidden shrink-0 text-ink-faint transition-[rotate,color] duration-300 group-hover:rotate-45 group-hover:text-electric sm:block"
                 />
                 <span className="sr-only">
                   Read more about {t.name.toLowerCase()} reviews

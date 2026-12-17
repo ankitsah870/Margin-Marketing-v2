@@ -6,7 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { CheckIcon } from "@/components/icons";
 import { offer } from "@/content/offer";
-import { claimStudioUrl, claimUrl } from "@/content/payment";
+import { claimLifetimePath, claimStudioPath } from "@/content/payment";
+import { getEmailValidationError } from "@/lib/email";
 
 const turnstileKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -61,8 +62,9 @@ export function SubscribeForm() {
     const company = String(form.get("company") ?? "");
     const token = String(form.get("cf-turnstile-response") ?? "");
 
-    if (!email) {
-      setState({ kind: "error", message: "Enter your email address to get notified." });
+    const emailProblem = getEmailValidationError(email);
+    if (emailProblem) {
+      setState({ kind: "error", message: emailProblem });
       inputRef.current?.focus();
       return;
     }
@@ -85,12 +87,12 @@ export function SubscribeForm() {
       }
       setState({ kind: "done", email, plan });
     } catch {
-      setState({ kind: "error", message: "No connection. Check your internet and try again." });
+      setState({ kind: "error", message: "Couldn't reach the server right now. Check your internet and try again." });
     }
   }
 
   if (state.kind === "done") {
-    const lifetimeHref = state.plan === "studio" ? claimStudioUrl : claimUrl;
+    const lifetimeHref = state.plan === "studio" ? claimStudioPath : claimLifetimePath;
     const lifetimeLabel = state.plan === "studio"
       ? `Claim Studio forever (₹${offer.studioInr.toLocaleString("en-IN")} / $${offer.studioPrice} once)`
       : `Claim Founding lifetime (₹${offer.inr.toLocaleString("en-IN")} / $${offer.price} once)`;
@@ -103,19 +105,17 @@ export function SubscribeForm() {
           </span>
           <div>
             <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-ink">
-              You’re on the {state.plan === "studio" ? "Studio" : "Solo"} launch list.
+              You’re on the {state.plan === "studio" ? "Studio" : "Solo"} waitlist.
             </h2>
             <p className="mt-2 text-[0.9375rem] text-ink-soft">
               We’ll email <span className="font-medium text-ink">{state.email}</span> as soon as monthly plans open.
             </p>
-            {lifetimeHref && (
-              <p className="mt-6 border-t border-rule pt-5 text-sm text-ink-soft">
-                Prefer not to wait?{" "}
-                <a href={lifetimeHref} className="font-medium text-ink underline underline-offset-4 hover:text-electric">
-                  {lifetimeLabel}
-                </a>
-              </p>
-            )}
+            <p className="mt-6 border-t border-rule pt-5 text-sm text-ink-soft">
+              Prefer not to wait?{" "}
+              <Link href={lifetimeHref} className="font-medium text-ink underline underline-offset-4 hover:text-electric">
+                {lifetimeLabel}
+              </Link>
+            </p>
           </div>
         </div>
       </div>
@@ -248,9 +248,12 @@ export function SubscribeForm() {
             autoComplete="email"
             inputMode="email"
             placeholder="name@studio.com"
+            onChange={() => {
+              if (state.kind === "error") setState({ kind: "idle" });
+            }}
             aria-invalid={hasError || undefined}
             aria-describedby={hasError ? errorId : undefined}
-            className={`mt-2 h-12 w-full rounded-full border bg-[#f5f5f5] px-5 text-base text-ink placeholder:text-ink-faint focus:border-ink focus:bg-white focus:outline-none ${
+            className={`mt-2 h-12 w-full rounded-full border bg-[#f5f5f5] px-5 text-base text-ink placeholder:text-ink-faint focus:border-ink focus:bg-white focus:outline-none focus-visible:outline-2 focus-visible:outline-electric ${
               hasError ? "border-[#b42318]" : "border-transparent"
             }`}
           />
@@ -279,7 +282,7 @@ export function SubscribeForm() {
             disabled={state.kind === "sending"}
             className="h-12 w-full cursor-pointer rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-white transition-colors hover:bg-black disabled:cursor-wait disabled:opacity-70"
           >
-            {state.kind === "sending" ? "Saving…" : "Notify me when plans open"}
+            {state.kind === "sending" ? "Saving…" : plan === "studio" ? "Join Studio waitlist" : "Join Solo waitlist"}
           </button>
           <p className="mt-3 text-center text-xs text-ink-soft">
             Used only to email you when Solo and Studio launch—opt out anytime. By submitting, you agree to our{" "}

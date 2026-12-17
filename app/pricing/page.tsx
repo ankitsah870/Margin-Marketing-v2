@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/icons";
 import { CtaPair } from "@/components/CtaPair";
-import { BookButton } from "@/components/PayLink";
 import { Reveal } from "@/components/Reveal";
+import { FaqSection, type FaqItem } from "@/components/v2/FaqSection";
 import { Abstract, Band, Display, Label, SecondaryLink, type } from "@/components/v2/kit";
 import { Head, Icon, Preview } from "@/components/v2/pageParts";
 import { brand } from "@/content/brand";
 import { offer } from "@/content/offer";
-import { claimStudioUrl as claimStudio, claimUrl as claim, startFreeUrl as startFree } from "@/content/payment";
+import { askAccessPath, claimLifetimePath, claimStudioPath, contactPath } from "@/content/payment";
 import { jsonLd } from "@/lib/jsonLd";
 import { pageMeta, siteUrl } from "@/lib/site";
 import { photos } from "@/content/photos";
@@ -20,7 +20,6 @@ export const metadata: Metadata = pageMeta(
   `Pay for your projects, not your clients. Free for 1 project. Lifetime deal: ₹${offer.inr.toLocaleString("en-IN")} ($${offer.price}) once, ${offer.spots} seats, 7-day refund.`,
 );
 
-// Solo and Studio are not sold yet: they show a price and a list to join. Yearly is ten months' price.
 const plans = [
   {
     name: "Free",
@@ -28,6 +27,7 @@ const plans = [
     inr: 0,
     usd: 0,
     cta: "Ask for access",
+    href: askAccessPath,
     gets: [
       "1 active project, just you",
       "Unlimited client guests",
@@ -44,7 +44,8 @@ const plans = [
     text: "Fewer revision rounds for freelancers and founders.",
     inr: offer.solo.inr,
     usd: offer.solo.usd,
-    cta: "Join the list",
+    cta: "Join Solo waitlist",
+    href: "/subscribe?plan=solo",
     gets: [
       "Unlimited active projects, just you",
       "Unlimited client guests",
@@ -62,7 +63,8 @@ const plans = [
     text: "Your whole team in the same projects, for one flat price.",
     inr: offer.studio.inr,
     usd: offer.studio.usd,
-    cta: "Join the list",
+    cta: "Join Studio waitlist",
+    href: "/subscribe?plan=studio",
     gets: [
       "Up to 5 members",
       "Unlimited active projects",
@@ -76,7 +78,6 @@ const plans = [
   },
 ];
 
-// Four cards, the description opens on hover or keyboard focus.
 const audiences = [
   { title: "Freelancers", tag: "solo", photo: photos.freelancers, body: "Send one link instead of chasing comments across chats." },
   { title: "Agencies", tag: "studio", photo: photos.agencies, body: "Keep each client’s comments in that client’s project." },
@@ -120,12 +121,12 @@ const chat = [
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-const faqs = [
+const faqs: FaqItem[] = [
   {
     q: "Is there a lifetime deal?",
     a: `Yes. ${offer.name} is ${inr(offer.inr)} ($${offer.price}) once, ${offer.spots} seats, with a ${offer.setup}. Studio forever is ${inr(offer.studioInr)} ($${offer.studioPrice}) once for up to ${offer.studio.members} people, ${offer.studioSpots} seats, with a ${offer.studioSetup}.`,
   },
-  { q: "How do I pay?", a: "Book by email and we reply with the UPI details. Outside India, ask in your email and we’ll arrange it." },
+  { q: "How do I pay?", a: "Send a request through our Contact form and we reply with the UPI details. Outside India, ask in your note and we’ll arrange it." },
   { q: "How are live reviews set up once I write in?", a: "When you ask for access or claim a seat, we send your workspace invite and everything needed to start: a lightweight browser review tool for live websites and web apps (sent directly until our Chrome Web Store listing is live), our Android in-app kit for mobile builds, and instant guest links for images and PDFs." },
   { q: "Can I get a refund?", a: `Yes. ${offer.name} and Studio forever seats have a 7-day full refund.` },
   { q: "Can I switch plans later?", a: "Yes. Ask for free access today and move to Solo or Studio when monthly plans open." },
@@ -156,7 +157,6 @@ function Money({ inr, usd }: { inr: number; usd: number }) {
   );
 }
 
-// The FAQ as structured data, built from the same text the page shows.
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -165,11 +165,10 @@ const faqLd = {
 };
 
 export default function PricingPage() {
-  const photo = photos.reviewer;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, faqLd]) }} />
-      <Band labelledBy="pricing-title" className="!pt-10 sm:!pt-16">
+      <Band labelledBy="pricing-title" className="!pt-12 !pb-20 sm:!pt-16 sm:!pb-28 lg:!pt-20 lg:!pb-32">
         <div className="flex flex-col items-center text-center">
           <Label>Pricing</Label>
           <Display as="h1" id="pricing-title" lead="Pay for your projects," rest="not your clients." stack className="hero-words mt-6" />
@@ -183,32 +182,21 @@ export default function PricingPage() {
             </p>
           </div>
           <div className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-4 [--d:650ms]">
-            {claim ? (
-              <a href={claim} className="group inline-flex items-center gap-1 rounded-full transition-transform active:scale-[0.97]">
-                <span className="flex h-12 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-white transition-colors group-hover:bg-black">
-                  {offer.cta}
-                </span>
-                <span aria-hidden className="grid size-12 place-items-center rounded-full bg-ink text-white transition-[background-color,transform] group-hover:rotate-45 group-hover:bg-black">
-                  <ArrowUpRightIcon size={16} />
-                </span>
-              </a>
-            ) : (
-              <span aria-disabled="true" className="inline-flex h-12 cursor-not-allowed items-center rounded-full border border-dashed border-ink/25 px-6 text-[0.9375rem] font-medium text-ink-soft">
-                Payment opens soon
+            <Link href={claimLifetimePath} className="group inline-flex items-center gap-1 rounded-full transition-transform active:scale-[0.97]">
+              <span className="flex h-12 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-white transition-colors group-hover:bg-black">
+                {offer.cta}
               </span>
-            )}
-            <a
-              href={startFree ?? "#plans"}
-              className="inline-flex h-12 items-center rounded-full border border-ink/15 px-6 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] hover:bg-ink/[0.04] active:scale-[0.97]"
-            >
-              Ask for access
-            </a>
+              <span aria-hidden className="grid size-12 place-items-center rounded-full bg-ink text-white transition-[background-color,rotate] duration-300 group-hover:rotate-45 group-hover:bg-black">
+                <ArrowUpRightIcon size={16} />
+              </span>
+            </Link>
+            <SecondaryLink href={askAccessPath}>Ask for access</SecondaryLink>
           </div>
         </div>
         <Preview caption="Client review on a live studio staging site — pins stay anchored and track to Done." />
       </Band>
 
-      <Band labelledBy="who-title" className="!pt-0" plain>
+      <Band labelledBy="who-title" plain>
         <Reveal>
           <Head label="Who it’s for" id="who-title" lead="Every client," rest="one clear list.">
             <SecondaryLink href="#plans">See plans</SecondaryLink>
@@ -217,28 +205,29 @@ export default function PricingPage() {
         <Reveal inset="12%">
           <ul className="stagger mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {audiences.map((c) => (
-              <li
-                key={c.title}
-                tabIndex={0}
-                className="group flex min-h-72 flex-col justify-between gap-8 rounded-3xl bg-white p-6 ring-1 ring-black/5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] hover:ring-ink/15 focus-visible:-translate-y-1 focus-visible:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] focus-visible:outline-2 focus-visible:outline-electric lg:min-h-80"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <Image
-                    src={c.photo.src}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="size-10 rounded-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105"
-                  />
-                  <span className="rounded-full border border-rule px-4 py-2 text-xs text-ink-soft transition-colors duration-300 group-hover:border-electric/30 group-hover:bg-blue-soft group-hover:text-ink group-focus-visible:border-electric/30 group-focus-visible:bg-blue-soft group-focus-visible:text-ink">
-                    {c.tag}
-                  </span>
-                </div>
-                <div>
-                  <h3 className={type.title}>{c.title}</h3>
-                  <p className="mt-2.5 text-[0.9375rem] text-ink-soft transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink">
-                    {c.body}
-                  </p>
+              <li key={c.title}>
+                <div
+                  tabIndex={0}
+                  className="group flex h-full min-h-72 flex-col justify-between gap-8 rounded-3xl border border-black/5 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] focus-visible:-translate-y-1.5 focus-visible:border-ink/15 focus-visible:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] focus-visible:outline-2 focus-visible:outline-electric lg:min-h-80"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <Image
+                      src={c.photo.src}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="size-10 rounded-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                    />
+                    <span className="rounded-full border border-rule px-4 py-2 text-xs text-ink-soft transition-colors duration-300 group-hover:border-electric/30 group-hover:bg-blue-soft group-hover:text-ink group-focus-visible:border-electric/30 group-focus-visible:bg-blue-soft group-focus-visible:text-ink">
+                      {c.tag}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className={type.title}>{c.title}</h3>
+                    <p className="mt-2.5 text-[0.9375rem] text-ink-soft transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink">
+                      {c.body}
+                    </p>
+                  </div>
                 </div>
               </li>
             ))}
@@ -246,7 +235,7 @@ export default function PricingPage() {
         </Reveal>
       </Band>
 
-      <Band id="includes" labelledBy="includes-title" className="!pt-0" plain>
+      <Band id="includes" labelledBy="includes-title" plain>
         <div className="rounded-3xl bg-[#f2f2f2] p-6 sm:p-12 lg:p-16">
           <Reveal>
             <Label>Every plan</Label>
@@ -255,19 +244,29 @@ export default function PricingPage() {
           <Reveal inset="12%">
             <ul className="stagger mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {included.map((g) => (
-                <li key={g.title} className={`flex min-h-56 flex-col justify-between gap-10 rounded-3xl bg-white p-6 ${g.place}`}>
-                  <Icon name={g.icon} />
-                  <div>
-                    <h3 className={type.title}>{g.title}</h3>
-                    <p className="mt-2 text-[0.9375rem] text-ink-soft">{g.body}</p>
+                <li key={g.title} className={g.place}>
+                  <div
+                    tabIndex={0}
+                    className="group flex h-full min-h-56 flex-col justify-between gap-10 rounded-3xl border border-black/5 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] focus-visible:-translate-y-1.5 focus-visible:border-ink/15 focus-visible:shadow-[0_24px_48px_-24px_rgba(8,13,53,0.22)] focus-visible:outline-2 focus-visible:outline-electric"
+                  >
+                    <Icon name={g.icon} />
+                    <div>
+                      <h3 className={type.title}>{g.title}</h3>
+                      <p className="mt-2 text-[0.9375rem] text-ink-soft transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink">{g.body}</p>
+                    </div>
                   </div>
                 </li>
               ))}
-              <li className="flex min-h-56 flex-col justify-between gap-10 rounded-3xl bg-gradient-to-br from-white via-white to-blue-soft p-6 shadow-[0_32px_64px_-32px_rgba(8,13,53,0.35)] sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-1">
-                <Icon name="person" />
-                <div>
-                  <p className="text-[3rem] font-medium leading-none tracking-[-0.04em] text-ink">Free</p>
-                  <p className="mt-2 text-[0.9375rem] text-ink-soft">for every client you invite.</p>
+              <li className="sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-1">
+                <div
+                  tabIndex={0}
+                  className="group flex h-full min-h-56 flex-col justify-between gap-10 rounded-3xl border border-electric/10 bg-gradient-to-br from-white via-white to-blue-soft p-6 shadow-[0_32px_64px_-32px_rgba(8,13,53,0.35)] transition-[translate,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-electric/25 hover:shadow-[0_36px_72px_-28px_rgba(36,87,245,0.28)] focus-visible:-translate-y-1.5 focus-visible:border-electric/25 focus-visible:shadow-[0_36px_72px_-28px_rgba(36,87,245,0.28)] focus-visible:outline-2 focus-visible:outline-electric"
+                >
+                  <Icon name="person" />
+                  <div>
+                    <p className="text-[3rem] font-medium leading-none tracking-[-0.04em] text-ink">Free</p>
+                    <p className="mt-2 text-[0.9375rem] text-ink-soft transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink">for every client you invite.</p>
+                  </div>
                 </div>
               </li>
             </ul>
@@ -275,12 +274,12 @@ export default function PricingPage() {
         </div>
       </Band>
 
-      <Band id="plans" labelledBy="plans-title" className="group/prices !pt-0" plain>
+      <Band id="plans" labelledBy="plans-title" className="group/prices" plain>
         <Reveal>
           <div className="flex flex-col items-center text-center">
             <Label>Plans</Label>
             <Display id="plans-title" lead="Plans that fit" rest="your work." className="mt-6" />
-            <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Free and founding lifetime seats are on sale now. Monthly plans open at launch.</p>
+            <p className="mt-6 max-w-md text-[1.0625rem] text-ink-soft">Free and founding lifetime seats are open now. Monthly plans open at launch.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Toggle name="billing" options={[["monthly", "Monthly"], ["yearly", "Yearly, 2 months free"]]} />
               <Toggle name="currency" options={[["inr", "Rupees"], ["usd", "Dollars"]]} />
@@ -323,34 +322,27 @@ export default function PricingPage() {
                       </li>
                     ))}
                   </ul>
-                  {p.soon.length > 0 && (
-                    <p className={`mt-4 text-[0.9375rem] ${soft}`}>Included for founders: {p.soon.join(", ").toLowerCase()}.</p>
-                  )}
                   <div className="mt-auto pt-12">
                     {p.name === "Solo" && (
                       <p className={`mb-3 text-center text-xs ${soft}`}>
-                        <a href={claim ?? undefined} className="underline underline-offset-4">
+                        <Link href={claimLifetimePath} className="underline underline-offset-4">
                           Or get Solo forever: <Money inr={offer.inr} usd={offer.price} /> once
-                        </a>
+                        </Link>
                       </p>
                     )}
                     {p.name === "Studio" && (
                       <p className={`mb-3 text-center text-xs ${soft}`}>
-                        <a href={claimStudio ?? undefined} className="underline underline-offset-4">
+                        <Link href={claimStudioPath} className="underline underline-offset-4">
                           Or get Studio forever: <Money inr={offer.studioInr} usd={offer.studioPrice} /> once · {offer.studioSpots} seats
-                        </a>
+                        </Link>
                       </p>
                     )}
-                    {p.badge ? (
-                      <Link
-                        href={`/subscribe?plan=${p.name.toLowerCase()}`}
-                        className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-2 text-center text-[0.9375rem] font-medium transition-transform active:scale-[0.97] ${dark ? "bg-white text-ink" : "bg-ink text-white"}`}
-                      >
-                        {p.cta}
-                      </Link>
-                    ) : (
-                      <BookButton href={startFree} label={p.cta} dark={dark} />
-                    )}
+                    <Link
+                      href={p.href}
+                      className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-2 text-center text-[0.9375rem] font-medium transition-[background-color,scale] duration-200 active:scale-[0.97] ${dark ? "bg-white text-ink hover:bg-card" : "bg-ink text-white hover:bg-black"}`}
+                    >
+                      {p.cta}
+                    </Link>
                   </div>
                 </li>
               );
@@ -359,7 +351,7 @@ export default function PricingPage() {
         </Reveal>
       </Band>
 
-      <Band labelledBy="compare-title" className="!pt-0" plain>
+      <Band labelledBy="compare-title" plain>
         <Reveal>
           <Head label="Compare" id="compare-title" lead="Every plan," rest="side by side.">
             A founding lifetime seat gives you the Solo or the Studio column.
@@ -398,7 +390,7 @@ export default function PricingPage() {
         </Reveal>
       </Band>
 
-      <Band labelledBy="steps-title" className="!pt-0" plain>
+      <Band labelledBy="steps-title" plain>
         <div className="grid lg:grid-cols-2 lg:gap-x-12">
           <div className="lg:col-span-2">
             <Reveal>
@@ -428,7 +420,7 @@ export default function PricingPage() {
         </div>
       </Band>
 
-      <Band labelledBy="chat-title" className="!pt-0" plain>
+      <Band labelledBy="chat-title" plain>
         <div className="grid lg:grid-cols-2 lg:gap-x-12">
           <div className="lg:col-span-2">
             <Reveal>
@@ -460,33 +452,24 @@ export default function PricingPage() {
         </div>
       </Band>
 
-      <Band labelledBy="faq-title" className="!pt-0" plain>
-        <Reveal>
-          <Head label="Questions" id="faq-title" lead="Before you pay," rest="good to know.">
-            Anything else? Ask in your email and you’ll get a straight answer.
-          </Head>
-        </Reveal>
-        <Reveal inset="12%">
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-square">
-              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            </div>
-            <div>
-              {faqs.map((f) => (
-                <details key={f.q} name="faq" className="group border-b border-rule">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 group-first:pt-0 [&::-webkit-details-marker]:hidden">
-                    <h3 className={type.title}>{f.q}</h3>
-                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#efefef] text-lg leading-none text-ink transition-transform duration-300 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="max-w-lg pb-6 text-base text-ink-soft">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </Band>
+      <FaqSection
+        id="faq"
+        label="Questions"
+        lead="Before you pay,"
+        rest="good to know."
+        intro={
+          <>
+            Anything else?{" "}
+            <Link href={contactPath} className="underline decoration-ink/30 underline-offset-4 hover:text-ink">
+              Write to us
+            </Link>{" "}
+            and you’ll get a straight answer.
+          </>
+        }
+        items={faqs}
+      />
 
-      <Band labelledBy="end-title" className="!pt-0">
+      <Band labelledBy="end-title" className="!py-10">
         <Abstract art="deep" sizes="100vw" className="px-6 py-16 sm:py-24">
           <div className="absolute inset-0 bg-black/35" />
           <div className="relative flex flex-col items-center text-center">

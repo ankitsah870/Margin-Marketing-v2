@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "../brand/Wordmark";
-import { startFreeUrl } from "@/content/payment";
+import { askAccessPath } from "@/content/payment";
 import { MenuIcon } from "../icons";
 
 /** Sections of the v2 home; plain anchors, so they work without JavaScript and crawlers can follow them. */
@@ -13,7 +13,7 @@ export const v2Sections = [
 ];
 
 const cta =
-  "rounded-full bg-ink px-4 py-2 text-[0.9375rem] font-medium text-white transition-[background-color,transform] hover:bg-black active:scale-[0.97]";
+  "rounded-full bg-ink px-4 py-2 text-[0.9375rem] font-medium text-white transition-[background-color,scale] duration-200 hover:bg-black active:scale-[0.97]";
 
 export function V2Nav() {
   return (
@@ -41,9 +41,9 @@ export function V2Nav() {
       </nav>
 
       <div className="flex items-center gap-4">
-        <a href={startFreeUrl ?? "/pricing"} className={cta}>
+        <Link href={askAccessPath} className={cta}>
           Ask for access
-        </a>
+        </Link>
         {/* Phones: a native disclosure menu, keyboard accessible with no script. */}
         <details className="group relative md:hidden">
           <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-rule text-ink [&::-webkit-details-marker]:hidden">

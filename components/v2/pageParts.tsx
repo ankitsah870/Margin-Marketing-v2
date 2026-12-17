@@ -38,7 +38,7 @@ export function Head({ label, id, lead, rest, children }: { label: string; id: s
 
 export function Icon({ name }: { name: keyof typeof icons }) {
   return (
-    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-rule bg-white text-ink">
+    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-rule bg-white text-ink transition-colors duration-300 group-hover:border-electric/30 group-hover:bg-blue-soft group-hover:text-electric group-focus-visible:border-electric/30 group-focus-visible:bg-blue-soft group-focus-visible:text-electric">
       <svg width={18} height={18} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d={icons[name]} />
       </svg>

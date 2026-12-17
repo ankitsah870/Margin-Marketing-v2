@@ -110,7 +110,7 @@ export function SecondaryLink({ href, children, tone = "light" }: { href: string
   return (
     <Link
       href={href}
-      className={`inline-flex items-center h-12 rounded-full border px-6 text-[0.9375rem] font-medium transition-[background-color,transform] active:scale-[0.97] ${tone === "dark" ? "border-white/45 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-ink/[0.04]"}`}
+      className={`inline-flex items-center h-12 rounded-full border px-6 text-[0.9375rem] font-medium transition-[background-color,scale] duration-200 active:scale-[0.97] ${tone === "dark" ? "border-white/45 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-ink/[0.04]"}`}
     >
       {children}
     </Link>

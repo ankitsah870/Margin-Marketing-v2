@@ -1,12 +1,9 @@
 import Link from "next/link";
 import { audiences } from "@/content/audiences";
-import { bookingEmail } from "@/content/payment";
+import { bookingEmail, contactPath } from "@/content/payment";
 import { reviewTypes } from "@/content/reviewTypes";
-import { ContactEmailLink } from "./ContactEmailLink";
 
-type FooterLink = { href: string; label: string; isContact?: boolean };
-
-const columns: { title: string; links: FooterLink[] }[] = [
+const columns = [
   {
     title: "Product",
     links: [
@@ -21,7 +18,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { href: "/pricing", label: "Pricing" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
-      ...(bookingEmail ? [{ href: `mailto:${bookingEmail}`, label: "Contact", isContact: true }] : []),
+      { href: contactPath, label: "Contact" },
     ],
   },
 ];
@@ -39,17 +36,9 @@ export function V2Footer() {
             <ul className="mt-4 space-y-2">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  {l.isContact && bookingEmail ? (
-                    <ContactEmailLink
-                      email={bookingEmail}
-                      label={l.label}
-                      className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink"
-                    />
-                  ) : (
-                    <Link href={l.href} className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink">
-                      {l.label}
-                    </Link>
-                  )}
+                  <Link href={l.href} className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink">
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -61,17 +50,10 @@ export function V2Footer() {
         margin<span className="text-electric">.</span>
       </p>
       <p className="mt-8 text-sm text-ink-faint sm:mt-12">
-        © 2026 Margin · Operated by Ankit Sah, India
-        {bookingEmail && (
-          <>
-            {" · "}
-            <ContactEmailLink
-              email={bookingEmail}
-              label={bookingEmail}
-              className="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink"
-            />
-          </>
-        )}
+        © 2026 Margin · Operated by Ankit Sah, India ·{" "}
+        <Link href={contactPath} className="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink">
+          {bookingEmail}
+        </Link>
       </p>
     </footer>
   );

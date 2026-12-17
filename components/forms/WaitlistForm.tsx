@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { getEmailValidationError } from "@/lib/email";
 import { CheckIcon } from "../icons";
 
 // Cloudflare Turnstile bot check. Off when no site key is set (local development).
@@ -42,8 +43,9 @@ export function WaitlistForm({
     const company = String(form.get("company") ?? "");
     const token = String(form.get("cf-turnstile-response") ?? "");
 
-    if (!email) {
-      setState({ kind: "error", message: "Enter your email address to join the list." });
+    const emailProblem = getEmailValidationError(email);
+    if (emailProblem) {
+      setState({ kind: "error", message: emailProblem });
       inputRef.current?.focus();
       return;
     }
@@ -65,7 +67,7 @@ export function WaitlistForm({
       }
       setState({ kind: "done" });
     } catch {
-      setState({ kind: "error", message: "No connection. Check your internet and try again." });
+      setState({ kind: "error", message: "Couldn't reach the server right now. Check your internet and try again." });
     }
   }
 
@@ -116,6 +118,9 @@ export function WaitlistForm({
           autoComplete="email"
           inputMode="email"
           placeholder="name@studio.com"
+          onChange={() => {
+            if (state.kind === "error") setState({ kind: "idle" });
+          }}
           aria-invalid={hasError || undefined}
           aria-describedby={hasError ? errorId : undefined}
           className={[

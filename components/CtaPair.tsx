@@ -1,16 +1,16 @@
 import { offer } from "@/content/offer";
-import { claimUrl, startFreeUrl } from "@/content/payment";
+import { askAccessPath, claimLifetimePath } from "@/content/payment";
 import { ActionLink } from "./ui";
 import { SecondaryLink } from "./v2/kit";
 
-/** The two asks, the same everywhere: ask for free access, or claim a lifetime seat. */
+/** The two asks, consistent across every page: ask for free access, or claim a lifetime seat via /contact. */
 export function CtaPair({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-4 ${className}`}>
-      <ActionLink href={claimUrl ?? "/pricing"} tone={tone === "dark" ? "light" : "dark"}>
+      <ActionLink href={claimLifetimePath} tone={tone === "dark" ? "light" : "dark"}>
         {offer.cta}
       </ActionLink>
-      <SecondaryLink href={startFreeUrl ?? "/pricing"} tone={tone}>
+      <SecondaryLink href={askAccessPath} tone={tone}>
         Ask for access
       </SecondaryLink>
     </div>

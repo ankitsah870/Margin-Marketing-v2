@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { AudienceSlug } from "@/content/audiences";
-import { ArrowUpRightIcon, ChevronDownIcon, LockIcon } from "../../icons";
+import { ArrowUpRightIcon, LockIcon } from "../../icons";
 import { CtaPair } from "../../CtaPair";
 import { PhotoCard } from "../../ui";
 import { offer } from "@/content/offer";
 import { Abstract, Band, Display, Label, SecondaryLink, shots, type } from "../kit";
+import { FaqSection, type FaqItem } from "../FaqSection";
 
 /* ---------- 09 Who it’s for ---------- */
 
@@ -131,7 +132,7 @@ export function GetStarted() {
 /* ---------- 12 FAQ ---------- */
 
 /** Answers state only what Margin does today; links point to the part of the site that shows it. */
-export const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
+export const faqs: FaqItem[] = [
   {
     q: "What is Margin?",
     a: "Margin is a visual feedback workspace. Your team and your clients click the exact spot on a live website, web app, mobile app, image or PDF, discuss changes in threads and track each one until it’s Done.",
@@ -187,37 +188,6 @@ export const faqs: { q: string; a: string; link?: { href: string; label: string 
 ];
 
 export function Faq() {
-  return (
-    <Band id="faq" labelledBy="faq-title">
-      {/* Same as Trust: the heading's capitals and the first question's start level. */}
-      <div className="grid lg:grid-cols-[1fr_1.6fr] lg:gap-x-12">
-        <div className="lg:col-span-2">
-          <Label>Questions</Label>
-        </div>
-        <div className="mt-8">
-          <Display id="faq-title" lead="Good to know" rest="before your next review." className="max-w-[11ch] [text-box:trim-start_cap_alphabetic]" />
-        </div>
-        {/* Native <details>: keyboard accessible, and every answer is in the HTML for search engines. */}
-        <div className="stagger mt-12 self-start lg:mt-8">
-          {faqs.map((f) => (
-            <details key={f.q} className="group border-t border-rule first:border-t-0">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-8 group-first:pt-0 [&::-webkit-details-marker]:hidden">
-                <h3 className={`${type.title} [text-box:trim-both_cap_alphabetic]`}>{f.q}</h3>
-                <ChevronDownIcon size={18} aria-hidden className="-my-1 shrink-0 text-ink-faint transition-transform duration-300 group-open:rotate-180" />
-              </summary>
-              <div className="-mt-2 max-w-2xl pb-8 text-base text-ink-soft">
-                <p>{f.a}</p>
-                {f.link && (
-                  <p className="mt-6">
-                    <SecondaryLink href={f.link.href}>{f.link.label}</SecondaryLink>
-                  </p>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </Band>
-  );
+  return <FaqSection id="faq" label="Questions" lead="Good to know" rest="before your next review." items={faqs} />;
 }
 
