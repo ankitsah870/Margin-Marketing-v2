@@ -28,6 +28,11 @@ const plans = [
     usd: 0,
     cta: "Ask for access",
     href: askAccessPath,
+    lifetimeInr: null,
+    lifetimeUsd: null,
+    subCta: null,
+    subHref: null,
+    note: "No card required · 1 active project",
     gets: [
       "1 active project, just you",
       "Unlimited client guests",
@@ -44,8 +49,13 @@ const plans = [
     text: "Fewer revision rounds for freelancers and founders.",
     inr: offer.solo.inr,
     usd: offer.solo.usd,
-    cta: "Join Solo waitlist",
-    href: "/subscribe?plan=solo",
+    cta: "Claim Solo lifetime",
+    href: claimLifetimePath,
+    lifetimeInr: offer.inr,
+    lifetimeUsd: offer.price,
+    subCta: "Or notify me when monthly opens",
+    subHref: "/subscribe?plan=solo",
+    note: null,
     gets: [
       "Unlimited active projects, just you",
       "Unlimited client guests",
@@ -63,8 +73,13 @@ const plans = [
     text: "Your whole team in the same projects, for one flat price.",
     inr: offer.studio.inr,
     usd: offer.studio.usd,
-    cta: "Join Studio waitlist",
-    href: "/subscribe?plan=studio",
+    cta: "Claim Studio forever",
+    href: claimStudioPath,
+    lifetimeInr: offer.studioInr,
+    lifetimeUsd: offer.studioPrice,
+    subCta: "Or notify me when monthly opens",
+    subHref: "/subscribe?plan=studio",
+    note: null,
     gets: [
       "Up to 5 members",
       "Unlimited active projects",
@@ -323,26 +338,24 @@ export default function PricingPage() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-12">
-                    {p.name === "Solo" && (
-                      <p className={`mb-3 text-center text-xs ${soft}`}>
-                        <Link href={claimLifetimePath} className="underline underline-offset-4">
-                          Or get Solo forever: <Money inr={offer.inr} usd={offer.price} /> once
-                        </Link>
-                      </p>
-                    )}
-                    {p.name === "Studio" && (
-                      <p className={`mb-3 text-center text-xs ${soft}`}>
-                        <Link href={claimStudioPath} className="underline underline-offset-4">
-                          Or get Studio forever: <Money inr={offer.studioInr} usd={offer.studioPrice} /> once · {offer.studioSpots} seats
-                        </Link>
-                      </p>
-                    )}
                     <Link
                       href={p.href}
                       className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-2 text-center text-[0.9375rem] font-medium transition-[background-color,scale] duration-200 active:scale-[0.97] ${dark ? "bg-white text-ink hover:bg-card" : "bg-ink text-white hover:bg-black"}`}
                     >
                       {p.cta}
+                      {p.lifetimeInr !== null && p.lifetimeUsd !== null && (
+                        <> — <Money inr={p.lifetimeInr} usd={p.lifetimeUsd} /></>
+                      )}
                     </Link>
+                    {p.subCta && p.subHref ? (
+                      <p className={`mt-3 text-center text-xs ${soft}`}>
+                        <Link href={p.subHref} className="underline underline-offset-4 hover:opacity-80">
+                          {p.subCta}
+                        </Link>
+                      </p>
+                    ) : (
+                      p.note && <p className={`mt-3 text-center text-xs ${soft}`}>{p.note}</p>
+                    )}
                   </div>
                 </li>
               );
