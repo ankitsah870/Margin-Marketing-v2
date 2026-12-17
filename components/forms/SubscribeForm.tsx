@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -135,7 +136,7 @@ export function SubscribeForm() {
           <legend className="text-sm font-medium text-ink">Which plan are you waiting for?</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <label
-              className={`flex cursor-pointer flex-col rounded-2xl border p-4 transition-colors ${
+              className={`flex cursor-pointer flex-col rounded-2xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-electric ${
                 plan === "solo"
                   ? "border-ink bg-[#f7f7f7]"
                   : "border-rule bg-white hover:border-ink/25"
@@ -157,7 +158,7 @@ export function SubscribeForm() {
             </label>
 
             <label
-              className={`flex cursor-pointer flex-col rounded-2xl border p-4 transition-colors ${
+              className={`flex cursor-pointer flex-col rounded-2xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-electric ${
                 plan === "studio"
                   ? "border-ink bg-[#f7f7f7]"
                   : "border-rule bg-white hover:border-ink/25"
@@ -186,7 +187,7 @@ export function SubscribeForm() {
             {roles.map((r) => (
               <label
                 key={r.value}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors ${
+                className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-electric ${
                   role === r.value
                     ? "border-ink bg-ink text-white"
                     : "border-rule bg-white text-ink-soft hover:border-ink/25 hover:text-ink"
@@ -215,7 +216,7 @@ export function SubscribeForm() {
             ] as const).map(([value, label]) => (
               <label
                 key={value}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors ${
+                className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-electric ${
                   billing === value
                     ? "border-ink bg-ink text-white"
                     : "border-rule bg-white text-ink-soft hover:border-ink/25 hover:text-ink"
@@ -280,6 +281,17 @@ export function SubscribeForm() {
           >
             {state.kind === "sending" ? "Saving…" : "Notify me when plans open"}
           </button>
+          <p className="mt-3 text-center text-xs text-ink-soft">
+            Used only to email you when Solo and Studio launch—opt out anytime. By submitting, you agree to our{" "}
+            <Link href="/privacy" className="underline decoration-ink/30 underline-offset-2 hover:text-ink">
+              Privacy
+            </Link>{" "}
+            and{" "}
+            <Link href="/terms" className="underline decoration-ink/30 underline-offset-2 hover:text-ink">
+              Terms
+            </Link>
+            .
+          </p>
           {hasError && (
             <p id={errorId} role="alert" className="mt-3 text-sm text-[#b42318]">
               {state.message}

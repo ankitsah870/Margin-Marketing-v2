@@ -1,6 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { LockIcon } from "@/components/icons";
+import { Byline } from "@/components/pins/Comment";
 import { PinMark } from "@/components/pins/Pin";
+import { StatusChip } from "@/components/pins/StatusChip";
 import { Abstract, Display, Label } from "@/components/v2/kit";
 import { photos } from "@/content/photos";
 
@@ -18,7 +21,6 @@ export const icons = {
   chat: "M2.500 4.500a1.500 1.500 0 0 1 1.500-1.500h8a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500H7l-3 2.500V11a1.500 1.500 0 0 1-1.500-1.500Z",
 };
 
-const floating = "pop-in absolute rounded-2xl bg-white shadow-[0_24px_60px_-24px_rgba(8,13,53,0.55)] ring-1 ring-black/5";
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** One header for every section: label and two-tone heading left, text or a link on the right, both ending on one line. */
@@ -44,65 +46,177 @@ export function Icon({ name }: { name: keyof typeof icons }) {
   );
 }
 
-/** A believable page from an invented studio, with notes pinned on it. */
+/** Realistic client-project live review preview: browser viewport left, Margin comment thread rail right. */
 export function Preview({ caption }: { caption: string }) {
-  const shot = photos.agencies;
+  const shot = photos["design-teams"];
   return (
     <figure className="mt-16">
-      <Abstract art="ribbons" sizes="100vw" priority className="px-4 py-10 sm:px-16 sm:py-16">
-        <div aria-hidden className="relative mx-auto max-w-3xl">
-          <div className="overflow-hidden rounded-2xl bg-white text-left shadow-[0_32px_80px_-32px_rgba(8,13,53,0.6)]">
-            <div className="flex items-center justify-between gap-4 border-b border-rule px-6 py-4 text-xs text-ink-soft">
-              <span className="text-sm font-semibold text-ink">Northwind</span>
-              <span className="hidden gap-6 sm:flex">
-                <span>Work</span>
-                <span>Services</span>
-                <span>Pricing</span>
+      <Abstract art="ribbons" sizes="100vw" priority className="px-4 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+        <div
+          aria-hidden
+          className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-white text-left shadow-[0_36px_90px_-30px_rgba(8,13,53,0.72)] ring-1 ring-white/25"
+        >
+          {/* Browser chrome with staging address and active Margin review status */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule bg-[#f7f7f9] px-4 py-3 sm:gap-3 sm:px-5">
+            <div className="flex items-center gap-3">
+              <span className="hidden items-center gap-1.5 sm:flex">
+                <span className="size-2.5 rounded-full bg-black/15" />
+                <span className="size-2.5 rounded-full bg-black/15" />
+                <span className="size-2.5 rounded-full bg-black/15" />
               </span>
-              <span className="rounded-full border border-rule px-3 py-1">Contact</span>
+              <span className="text-xs font-medium text-ink-soft sm:hidden">staging.vesperstudio.co</span>
+              <span className="hidden text-xs font-medium text-ink-soft sm:inline">Vesper Studio · Client Sprint</span>
             </div>
-            <div className="grid gap-6 p-6 sm:grid-cols-[1.1fr_1fr] sm:items-center sm:p-8">
-              <div>
-                <p className="text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2rem]">Websites that bring you clients.</p>
-                <p className="mt-3 text-sm text-ink-soft">We design and build small business sites in three weeks.</p>
-                <span className="relative mt-5 inline-block rounded-full bg-ink px-5 py-2 text-xs font-medium text-white">
-                  Start a project
-                  <span className="pop-in absolute -right-3 -top-3" style={delay(2)}>
-                    <PinMark n={2} size="sm" />
+
+            <div className="hidden min-w-0 flex-1 items-center justify-center sm:flex sm:max-w-xs">
+              <p className="flex w-full min-w-0 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.75rem] text-ink-soft ring-1 ring-black/5">
+                <LockIcon size={11} className="shrink-0 text-ink-faint" />
+                <span className="truncate">staging.vesperstudio.co</span>
+              </p>
+            </div>
+
+            <p className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-[0.6875rem] font-medium text-white sm:px-3">
+              <span className="size-1.5 rounded-full bg-[#4ade80]" />
+              Review active · 3 pins
+            </p>
+          </div>
+
+          {/* Client site viewport + docked Margin review drawer */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+            {/* Left: client website under review */}
+            <div className="relative flex min-w-0 flex-col justify-between bg-white p-4 sm:p-8">
+              <div className="min-w-0">
+                <div className="flex items-center justify-between gap-3 border-b border-rule/80 pb-4 text-xs text-ink-soft">
+                  <span className="font-display text-lg tracking-[-0.02em] text-ink">Vesper Studio</span>
+                  <div className="hidden items-center gap-5 sm:flex">
+                    <span>Selected work</span>
+                    <span>Practice</span>
+                    <span>Journal</span>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-rule px-3 py-1 text-[0.75rem] text-ink">Book consult</span>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:items-center">
+                  <div className="min-w-0">
+                    <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink-faint">
+                      Architecture · Bengaluru
+                    </p>
+                    <p className="mt-2 font-display text-[1.625rem] leading-[1.08] tracking-[-0.025em] text-ink sm:text-[2.125rem]">
+                      Quiet spaces,{" "}
+                      <span className="relative inline-block rounded-md border border-dashed border-electric/80 bg-electric/[0.04] py-0.5 pl-1.5 pr-4 italic">
+                        crafted for light.
+                        <span className="pop-in absolute -right-2.5 -top-3" style={delay(1)}>
+                          <PinMark n={1} size="sm" active />
+                        </span>
+                      </span>
+                    </p>
+                    <p className="mt-3 text-[0.8125rem] leading-relaxed text-ink-soft">
+                      Private residences, timber millwork and daylight studies from concept to handover.
+                    </p>
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                      <span className="relative inline-flex items-center rounded-full bg-ink px-4 py-2 text-xs font-medium text-white">
+                        View projects
+                        <span className="pop-in absolute -right-2.5 -top-2.5" style={delay(3)}>
+                          <PinMark n={3} tone="done" size="sm" />
+                        </span>
+                      </span>
+                      <span className="text-xs text-ink-soft">2026 Monograph</span>
+                    </div>
+                  </div>
+
+                  <div className="relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-xl bg-[#f4f4f6] ring-1 ring-black/5">
+                    <Image
+                      src={shot.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 280px, (min-width: 640px) 260px, 100vw"
+                      className="object-cover"
+                    />
+                    <span className="pop-in absolute left-3 top-3" style={delay(2)}>
+                      <PinMark n={2} size="sm" />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Architectural project preview strip */}
+                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-rule/80 pt-5 sm:grid-cols-2">
+                  <div className="min-w-0 rounded-xl bg-[#f7f7f8] p-3">
+                    <p className="text-[0.6875rem] text-ink-faint">01 · Indiranagar</p>
+                    <p className="mt-1 text-xs font-medium text-ink">Courtyard House</p>
+                  </div>
+                  <div className="min-w-0 rounded-xl bg-[#f7f7f8] p-3">
+                    <p className="text-[0.6875rem] text-ink-faint">02 · Coorg</p>
+                    <p className="mt-1 text-xs font-medium text-ink">Timber Pavilion</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subtle floating Margin review bar */}
+              <div className="mt-5 hidden items-center justify-between gap-3 rounded-full bg-ink px-4 py-2 text-[0.75rem] text-white/90 shadow-lg sm:flex">
+                <span className="flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-[#4ade80]" />
+                  Click anywhere to pin feedback
+                </span>
+                <span className="text-white/60">No client login required</span>
+              </div>
+            </div>
+
+            {/* Right: docked Margin comment drawer */}
+            <aside className="flex min-w-0 flex-col justify-between border-t border-rule bg-[#fafafa] p-4 sm:p-5 lg:border-l lg:border-t-0">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
+                  <p className="text-xs font-medium text-ink">Page comments · 3</p>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[0.6875rem] text-ink-soft ring-1 ring-black/5">
+                    Guest link active
                   </span>
-                </span>
+                </div>
+
+                {/* Active focused thread */}
+                <div className="mt-4 min-w-0 rounded-xl bg-white p-3.5 shadow-[0_12px_30px_-20px_rgba(8,13,53,0.3)] ring-1 ring-black/5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <PinMark n={1} size="sm" />
+                      <Byline person={{ name: "Rohan Mehta", side: "Client" }} />
+                    </span>
+                    <StatusChip status="In progress" />
+                  </div>
+                  <p className="mt-2.5 text-[0.8125rem] leading-snug text-ink">
+                    Tighten headline spacing so the studio image sits higher above the fold.
+                  </p>
+                  <div className="mt-3 rounded-lg border-l-2 border-note bg-note-soft px-2.5 py-2">
+                    <p className="flex items-center gap-1.5 text-[0.6875rem] font-medium text-ink">
+                      <LockIcon size={11} />
+                      Internal note · Ankit
+                    </p>
+                    <p className="mt-1 text-[0.75rem] text-ink-soft">Reduced top gap to 48px — ready to confirm.</p>
+                  </div>
+                </div>
+
+                {/* Other pinned items */}
+                <ul className="mt-3 space-y-2">
+                  <li className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2.5 ring-1 ring-black/5">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <PinMark n={2} size="sm" />
+                      <span className="truncate text-xs text-ink">Use natural light photo from shoot</span>
+                    </span>
+                    <StatusChip status="In review" />
+                  </li>
+                  <li className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2.5 ring-1 ring-black/5">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <PinMark n={3} tone="done" size="sm" />
+                      <span className="truncate text-xs text-ink-soft line-through">Primary CTA button contrast</span>
+                    </span>
+                    <StatusChip status="Done" />
+                  </li>
+                </ul>
               </div>
-              <div className="relative aspect-[4/3]">
-                <Image src={shot.src} alt="" fill sizes="(min-width: 640px) 320px, 100vw" className="rounded-xl object-cover" />
-                <span className="pop-in absolute right-3 top-3" style={delay(3)}>
-                  <PinMark n={3} size="sm" />
-                </span>
+
+              <div className="mt-4 border-t border-rule pt-3">
+                <p className="rounded-full bg-white px-3.5 py-2 text-xs text-ink-faint ring-1 ring-black/5">
+                  Reply on pin #1…
+                </p>
               </div>
-            </div>
-            <ul className="grid grid-cols-3 gap-3 px-6 pb-6 sm:px-8 sm:pb-8">
-              {[
-                ["Design", "From ₹40,000"],
-                ["Build", "From ₹60,000"],
-                ["Care", "₹4,000 a month"],
-              ].map(([name, price]) => (
-                <li key={name} className="rounded-xl bg-[#f4f4f4] p-3 sm:p-4">
-                  <p className="text-sm font-medium text-ink">{name}</p>
-                  <p className="mt-1 text-xs text-ink-soft">{price}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={`${floating} -left-2 top-24 hidden items-center gap-3 p-3 sm:flex lg:-left-44`} style={delay(1)}>
-            <PinMark n={1} size="sm" />
-            <span className="text-sm text-ink">Say who this is for.</span>
-          </div>
-          <div className={`${floating} -right-2 -top-6 p-4 lg:-right-16`} style={delay(4)}>
-            <p className="tnum text-[2rem] font-medium leading-none tracking-[-0.03em] text-ink">32</p>
-            <p className="mt-1 text-xs text-ink-soft">notes</p>
-          </div>
-          <div className={`${floating} -bottom-6 right-4 flex items-center gap-3 p-3 lg:-right-10`} style={delay(5)}>
-            <span className="rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">Must fix</span>
-            <span className="tnum text-lg font-medium text-ink">6</span>
+            </aside>
           </div>
         </div>
       </Abstract>

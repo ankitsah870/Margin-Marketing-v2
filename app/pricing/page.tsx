@@ -205,7 +205,7 @@ export default function PricingPage() {
             </a>
           </div>
         </div>
-        <Preview caption="Example of pinned feedback on an invented site." />
+        <Preview caption="Client review on a live studio staging site — pins stay anchored and track to Done." />
       </Band>
 
       <Band labelledBy="who-title" className="!pt-0" plain>

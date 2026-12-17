@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { audiences } from "@/content/audiences";
+import { bookingEmail } from "@/content/payment";
 import { reviewTypes } from "@/content/reviewTypes";
-import { art, shots } from "./kit";
+import { ContactEmailLink } from "./ContactEmailLink";
 
-const columns = [
+type FooterLink = { href: string; label: string; isContact?: boolean };
+
+const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
@@ -18,6 +21,7 @@ const columns = [
       { href: "/pricing", label: "Pricing" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
+      ...(bookingEmail ? [{ href: `mailto:${bookingEmail}`, label: "Contact", isContact: true }] : []),
     ],
   },
 ];
@@ -35,9 +39,17 @@ export function V2Footer() {
             <ul className="mt-4 space-y-2">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink">
-                    {l.label}
-                  </Link>
+                  {l.isContact && bookingEmail ? (
+                    <ContactEmailLink
+                      email={bookingEmail}
+                      label={l.label}
+                      className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink"
+                    />
+                  ) : (
+                    <Link href={l.href} className="text-[0.9375rem] text-ink-soft transition-colors hover:text-ink">
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -45,12 +57,21 @@ export function V2Footer() {
         ))}
       </div>
       {/* The wordmark set as type, running the full width of the page. */}
-      <p aria-hidden className="mt-20 select-none font-display text-[clamp(6rem,24vw,22rem)] leading-[0.8] tracking-[-0.04em] text-ink">
+      <p aria-hidden className="mt-20 select-none font-display text-[clamp(6rem,24vw,22rem)] leading-[0.95] tracking-[-0.04em] text-ink">
         margin<span className="text-electric">.</span>
       </p>
-      <p className="mt-6 text-sm text-ink-faint">© 2026 Margin</p>
-      <p className="mt-2 text-xs text-ink-faint">
-        Photos and artwork from Unsplash by {[...new Set([...Object.values(art), ...Object.values(shots)].map((a) => a.credit))].join(", ")}.
+      <p className="mt-8 text-sm text-ink-faint sm:mt-12">
+        © 2026 Margin · Operated by Ankit Sah, India
+        {bookingEmail && (
+          <>
+            {" · "}
+            <ContactEmailLink
+              email={bookingEmail}
+              label={bookingEmail}
+              className="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink"
+            />
+          </>
+        )}
       </p>
     </footer>
   );
